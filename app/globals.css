@@ -394,3 +394,26 @@ input[type=checkbox]:checked{background:linear-gradient(135deg,#14b8a6,#22c55e);
   .langbtn{padding:0 12px}
 }
 @media print{.bottomnav,.sidebar,.topbar{display:none!important}}
+
+/* ===== Dark-mode readability: high-contrast text on deep green ===== */
+:root{--muted:#3d625d}
+.dark{--ink:#f2fff8;--muted:rgba(230,255,240,.84);--glass:rgba(6,51,45,.84);--glass2:rgba(7,58,51,.97);--border:rgba(94,234,212,.40);color:#f2fff8}
+.dark h1,.dark h2,.dark h3,.dark h4,.dark p,.dark td,.dark li,.dark label,.dark .featpill,.dark .kpi .lab,.dark .modulehead h2,.dark .pagetitle h1{color:#f2fff8}
+.dark .muted,.dark .small,.dark th,.dark .kpisub,.dark .forgotnote,.dark .sidebar .muted,.dark .searchic,.dark .pwfield button{color:rgba(230,255,240,.84)}
+.dark input,.dark select,.dark textarea{color:#f2fff8;background:rgba(1,26,22,.78);border-color:rgba(94,234,212,.42)}
+.dark input::placeholder,.dark textarea::placeholder{color:rgba(230,255,240,.68);opacity:1}
+.dark select option{color:#f2fff8;background:#073a33}
+.dark .navitem{color:#eafff5}
+.dark .navitem:hover,.dark .navitem.active{color:#fff}
+.dark .iconbtn,.dark .langbtn,.dark .btn.ghost{color:#f2fff8}
+.dark .iconbtn.danger,.dark .logoutbtn{color:#fda4af}
+.dark .createlink{color:#2dd4bf}
+.dark a{color:#5eead4}
+.dark .pill{background:rgba(45,212,191,.24);color:#99f6e4}
+.dark .pill.coral{background:rgba(251,113,133,.26);color:#fecdd3}
+.dark .pill.gold{background:rgba(245,158,11,.28);color:#fde68a}
+.dark .modal,.dark .searchresults,.dark .scopebanner,.dark .demoacc{color:#f2fff8}
+.dark svg text{fill:#eafff5}
+.dark .bottomnav button{color:#d9fff1}
+.dark .bottomnav button.active{color:#fff}
+.dark .idcard,.dark .idcard h1,.dark .idcard h2,.dark .idcard h3,.dark .idcard p,.dark .idcard td,.dark .idcard .muted{color:#0b2e2a}
