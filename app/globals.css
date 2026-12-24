@@ -473,3 +473,17 @@ input[type=checkbox]:checked{background:linear-gradient(135deg,#14b8a6,#22c55e);
   .sidebar .navitem{width:100%;height:50px;min-height:50px;margin:0;padding:0 14px;justify-content:flex-start;gap:13px}
   .sidebar .sidefoot{flex-direction:row;justify-content:flex-start}
 }
+
+/* ===== Fix: sidebar fixed full-height (no broken/half sidebar on scroll) ===== */
+html,body{overflow-x:clip}
+.shell{display:block;min-height:100dvh}
+.sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;max-height:100dvh;margin:0}
+.sidebar .navscroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden}
+.sidebar .sidefoot{margin-top:auto}
+.main{margin-left:84px;width:calc(100% - 84px);transition:margin-left .28s,width .28s}
+.shell:has(.sidebar.open) .main{margin-left:260px;width:calc(100% - 260px)}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;max-height:100dvh}
+  .main,.shell:has(.sidebar.open) .main{margin-left:0;width:100%}
+}
+@media print{.main,.shell:has(.sidebar.open) .main{margin-left:0;width:100%}}
