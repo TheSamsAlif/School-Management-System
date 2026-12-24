@@ -3,8 +3,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 
 /* ================= i18n ================= */
 const L: any = {
-  en: { dashboard:"Dashboard",students:"Students",teachers:"Teachers",classes:"Classes",sections:"Sections",subjects:"Subjects",attendance:"Attendance",examinations:"Examination",marksheet:"Marksheet",routine:"Class Routine",teacherSchedule:"Teacher Schedule",fees:"Fees Management",accounting:"Accounting",payroll:"Payroll",notices:"Notice Board",events:"Events",library:"Library",transport:"Transport",homework:"Homework",idcards:"ID Cards",reports:"Reports",users:"User Management",settings:"Settings",notifications:"Notifications",portal:"My Portal",logout:"Logout",login:"Login",search:"Search students, teachers, notices…",add:"Add New",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",exportCsv:"Export CSV",print:"Print / PDF",welcome:"Welcome back",demo:"DEMO DATA",totalStudents:"Total Students",totalTeachers:"Total Teachers",totalClasses:"Total Classes",totalSubjects:"Total Subjects",presentToday:"Present Today",absentToday:"Absent Today",income:"Monthly Income",expenses:"Expenses",pendingFees:"Pending Fees",upcomingExams:"Upcoming Examinations",upcomingEvents:"Upcoming Events",recentAdmissions:"Recent Admissions",recentActivity:"Recent Activities",quick:"Quick Actions",landingTitle:"One happy campus, one smart system",landingSub:"Students, teachers, attendance, examinations, marksheets, fees, payroll, library, transport and portals — with secure role-based login for everyone.",demoLogins:"Demo Login",selectDemoRole:"Select a demo role",demoLoginBtn:"Demo Login",password:"Password",email:"Email",createSchool:"Create your school (real Super Admin)",createSchoolNote:"Creating a real Super Admin removes all demo accounts.",schoolName:"School Name",yourName:"Your Name",createAccount:"Create Super Admin & Enter",backToLogin:"Back to login",noData:"No records found.",actions:"Actions",status:"Status",collect:"Collect",receipt:"Receipt",pay:"Pay",slip:"Slip",saveAttendance:"Save Attendance",saveMarks:"Save Marks",merit:"Merit List",download:"Download",clearDemo:"Clear demo data",backup:"Backup (JSON)",restore:"Restore backup",logo:"School Logo",uploadLogo:"Upload Logo",remove:"Remove",role:"Role",linkedStudent:"Linked Student ID (guardian/student)",linkedTeacher:"Linked Teacher ID (teacher)",childOnly:"You can only see your linked child's information.",ownOnly:"You can only see your own information.",teacherScope:"You see your assigned class and your own schedule/payroll." },
-  bn: { dashboard:"ড্যাশবোর্ড",students:"শিক্ষার্থী",teachers:"শিক্ষক",classes:"শ্রেণি",sections:"শাখা",subjects:"বিষয়",attendance:"হাজিরা",examinations:"পরীক্ষা",marksheet:"মার্কশিট",routine:"ক্লাস রুটিন",teacherSchedule:"শিক্ষকের সূচি",fees:"ফি ব্যবস্থাপনা",accounting:"হিসাব",payroll:"বেতন",notices:"নোটিশ বোর্ড",events:"অনুষ্ঠান",library:"লাইব্রেরি",transport:"পরিবহন",homework:"বাড়ির কাজ",idcards:"আইডি কার্ড",reports:"রিপোর্ট",users:"ব্যবহারকারী",settings:"সেটিংস",notifications:"বিজ্ঞপ্তি",portal:"আমার পোর্টাল",logout:"লগআউট",login:"লগইন",search:"শিক্ষার্থী, শিক্ষক, নোটিশ খুঁজুন…",add:"নতুন যোগ করুন",edit:"সম্পাদনা",del:"মুছুন",save:"সংরক্ষণ",cancel:"বাতিল",exportCsv:"CSV ডাউনলোড",print:"প্রিন্ট / PDF",welcome:"আবার স্বাগতম",demo:"ডেমো ডেটা",totalStudents:"মোট শিক্ষার্থী",totalTeachers:"মোট শিক্ষক",totalClasses:"মোট শ্রেণি",totalSubjects:"মোট বিষয়",presentToday:"আজ উপস্থিত",absentToday:"আজ অনুপস্থিত",income:"মাসিক আয়",expenses:"খরচ",pendingFees:"বকেয়া ফি",upcomingExams:"আসন্ন পরীক্ষা",upcomingEvents:"আসন্ন অনুষ্ঠান",recentAdmissions:"সাম্প্রতিক ভর্তি",recentActivity:"সাম্প্রতিক কার্যক্রম",quick:"দ্রুত কাজ",landingTitle:"একটি আনন্দময় ক্যাম্পাস, একটি স্মার্ট সিস্টেম",landingSub:"শিক্ষার্থী, শিক্ষক, হাজিরা, পরীক্ষা, মার্কশিট, ফি, বেতন, লাইব্রেরি, পরিবহন ও পোর্টাল — সবার জন্য নিরাপদ রোল-ভিত্তিক লগইনসহ।",demoLogins:"ডেমো লগইন",selectDemoRole:"ডেমো ভূমিকা বেছে নিন",demoLoginBtn:"ডেমো লগইন",password:"পাসওয়ার্ড",email:"ইমেইল",createSchool:"আপনার স্কুল তৈরি করুন (আসল সুপার অ্যাডমিন)",createSchoolNote:"আসল সুপার অ্যাডমিন তৈরি করলে সব ডেমো অ্যাকাউন্ট মুছে যাবে।",schoolName:"স্কুলের নাম",yourName:"আপনার নাম",createAccount:"সুপার অ্যাডমিন তৈরি করে প্রবেশ করুন",backToLogin:"লগইনে ফিরুন",noData:"কোনো রেকর্ড পাওয়া যায়নি।",actions:"কাজ",status:"অবস্থা",collect:"আদায়",receipt:"রসিদ",pay:"পরিশোধ",slip:"স্লিপ",saveAttendance:"হাজিরা সংরক্ষণ",saveMarks:"নম্বর সংরক্ষণ",merit:"মেধা তালিকা",download:"ডাউনলোড",clearDemo:"ডেমো ডেটা মুছুন",backup:"ব্যাকআপ (JSON)",restore:"ব্যাকআপ ফেরত আনুন",logo:"স্কুলের লোগো",uploadLogo:"লোগো আপলোড",remove:"মুছুন",role:"ভূমিকা",linkedStudent:"সংযুক্ত শিক্ষার্থীর আইডি (অভিভাবক/শিক্ষার্থী)",linkedTeacher:"সংযুক্ত শিক্ষকের আইডি (শিক্ষক)",childOnly:"আপনি শুধু আপনার সংযুক্ত সন্তানের তথ্য দেখতে পারবেন।",ownOnly:"আপনি শুধু নিজের তথ্য দেখতে পারবেন।",teacherScope:"আপনি আপনার নির্ধারিত শ্রেণি এবং নিজের সূচি/বেতন দেখতে পারবেন।" }
+  en: { dashboard:"Dashboard",students:"Students",teachers:"Teachers",classes:"Classes",sections:"Sections",subjects:"Subjects",attendance:"Attendance",examinations:"Examination",marksheet:"Marksheet",routine:"Class Routine",teacherSchedule:"Teacher Schedule",fees:"Fees Management",accounting:"Accounting",payroll:"Payroll",notices:"Notice Board",events:"Events",library:"Library",transport:"Transport",homework:"Homework",idcards:"ID Cards",reports:"Reports",users:"User Management",settings:"Settings",notifications:"Notifications",portal:"My Portal",logout:"Logout",login:"Login",search:"Search…",add:"Add New",edit:"Edit",del:"Delete",save:"Save",cancel:"Cancel",exportCsv:"Export CSV",print:"Print / PDF",welcome:"Welcome back",demo:"DEMO DATA",totalStudents:"Total Students",totalTeachers:"Total Teachers",totalClasses:"Total Classes",totalSubjects:"Total Subjects",presentToday:"Present Today",absentToday:"Absent Today",income:"Monthly Income",expenses:"Expenses",pendingFees:"Pending Fees",upcomingExams:"Upcoming Examinations",upcomingEvents:"Upcoming Events",recentAdmissions:"Recent Admissions",recentActivity:"Recent Activities",quick:"Quick Actions",landingTitle:"Your whole school,",landingTitle2:"one secure login.",landingSub:"Students, teachers, attendance, examinations, marksheets, fees, payroll, library, transport and portals — with secure role-based login for everyone.",demoLogins:"Demo Login",selectDemoRole:"Select a demo role",demoLoginBtn:"Demo Login",password:"Password",email:"Email",createSchool:"Create Super Admin account",createSchoolNote:"Creating a real Super Admin removes all demo accounts.",schoolName:"School Name",yourName:"Your Name",createAccount:"Create Super Admin & Enter",backToLogin:"Back to login",noData:"No records found.",actions:"Actions",status:"Status",collect:"Collect",receipt:"Receipt",pay:"Pay",slip:"Slip",saveAttendance:"Save Attendance",saveMarks:"Save Marks",merit:"Merit List",download:"Download",clearDemo:"Clear demo data",backup:"Backup (JSON)",restore:"Restore backup",logo:"School Logo",uploadLogo:"Upload Logo",remove:"Remove",role:"Role",linkedStudent:"Linked Student ID (guardian/student)",linkedTeacher:"Linked Teacher ID (teacher)",childOnly:"You can only see your linked child's information.",ownOnly:"You can only see your own information.",teacherScope:"You see your assigned class and your own schedule/payroll.",username:"Username",remember:"Remember me on this device",forgot:"Forgot password? Contact the school office.",feat1:"Role-based login",feat2:"Guardian portal",feat3:"Results & marksheet",feat4:"Fees & accounts",addStudent:"Add Student",addTeacher:"Add Teacher",createExam:"Create Examination",updateMarksheet:"Update Marksheet",createNotice:"Create Notice",genReport:"Generate Report",classesSubjects:"Classes / Subjects",todayAttendance:"Today's Attendance",staff:"staff members",academicYearLab:"Academic year",presentLab:"present",lateLab:"late",absentLab:"absent",leaveLab:"leave",heroWelcome:"Here is what is happening at school today.",classesLab:"classes" },
+  bn: { dashboard:"ড্যাশবোর্ড",students:"শিক্ষার্থী",teachers:"শিক্ষক",classes:"শ্রেণি",sections:"শাখা",subjects:"বিষয়",attendance:"হাজিরা",examinations:"পরীক্ষা",marksheet:"মার্কশিট",routine:"ক্লাস রুটিন",teacherSchedule:"শিক্ষকের সূচি",fees:"ফি ব্যবস্থাপনা",accounting:"হিসাব",payroll:"বেতন",notices:"নোটিশ বোর্ড",events:"অনুষ্ঠান",library:"লাইব্রেরি",transport:"পরিবহন",homework:"বাড়ির কাজ",idcards:"আইডি কার্ড",reports:"রিপোর্ট",users:"ব্যবহারকারী",settings:"সেটিংস",notifications:"বিজ্ঞপ্তি",portal:"আমার পোর্টাল",logout:"লগআউট",login:"লগইন",search:"খুঁজুন…",add:"নতুন যোগ করুন",edit:"সম্পাদনা",del:"মুছুন",save:"সংরক্ষণ",cancel:"বাতিল",exportCsv:"CSV ডাউনলোড",print:"প্রিন্ট / PDF",welcome:"আবার স্বাগতম",demo:"ডেমো ডেটা",totalStudents:"মোট শিক্ষার্থী",totalTeachers:"মোট শিক্ষক",totalClasses:"মোট শ্রেণি",totalSubjects:"মোট বিষয়",presentToday:"আজ উপস্থিত",absentToday:"আজ অনুপস্থিত",income:"মাসিক আয়",expenses:"খরচ",pendingFees:"বকেয়া ফি",upcomingExams:"আসন্ন পরীক্ষা",upcomingEvents:"আসন্ন অনুষ্ঠান",recentAdmissions:"সাম্প্রতিক ভর্তি",recentActivity:"সাম্প্রতিক কার্যক্রম",quick:"দ্রুত কাজ",landingTitle:"আপনার পুরো স্কুল,",landingTitle2:"একটি নিরাপদ লগইনেই।",landingSub:"শিক্ষার্থী, শিক্ষক, হাজিরা, পরীক্ষা, মার্কশিট, ফি, বেতন, লাইব্রেরি, পরিবহন ও পোর্টাল — সবার জন্য নিরাপদ রোল-ভিত্তিক লগইনসহ।",demoLogins:"ডেমো লগইন",selectDemoRole:"ডেমো ভূমিকা বেছে নিন",demoLoginBtn:"ডেমো লগইন",password:"পাসওয়ার্ড",email:"ইমেইল",createSchool:"Super Admin অ্যাকাউন্ট তৈরি করুন",createSchoolNote:"আসল সুপার অ্যাডমিন তৈরি করলে সব ডেমো অ্যাকাউন্ট মুছে যাবে।",schoolName:"স্কুলের নাম",yourName:"আপনার নাম",createAccount:"সুপার অ্যাডমিন তৈরি করে প্রবেশ করুন",backToLogin:"লগইনে ফিরুন",noData:"কোনো রেকর্ড পাওয়া যায়নি।",actions:"কাজ",status:"অবস্থা",collect:"আদায়",receipt:"রসিদ",pay:"পরিশোধ",slip:"স্লিপ",saveAttendance:"হাজিরা সংরক্ষণ",saveMarks:"নম্বর সংরক্ষণ",merit:"মেধা তালিকা",download:"ডাউনলোড",clearDemo:"ডেমো ডেটা মুছুন",backup:"ব্যাকআপ (JSON)",restore:"ব্যাকআপ ফেরত আনুন",logo:"স্কুলের লোগো",uploadLogo:"লোগো আপলোড",remove:"মুছুন",role:"ভূমিকা",linkedStudent:"সংযুক্ত শিক্ষার্থীর আইডি (অভিভাবক/শিক্ষার্থী)",linkedTeacher:"সংযুক্ত শিক্ষকের আইডি (শিক্ষক)",childOnly:"আপনি শুধু আপনার সংযুক্ত সন্তানের তথ্য দেখতে পারবেন।",ownOnly:"আপনি শুধু নিজের তথ্য দেখতে পারবেন।",teacherScope:"আপনি আপনার নির্ধারিত শ্রেণি এবং নিজের সূচি/বেতন দেখতে পারবেন।",username:"ইউজারনেম",remember:"এই ডিভাইসে আমাকে মনে রাখুন",forgot:"পাসওয়ার্ড ভুলে গেছেন? স্কুল অফিসে জানান।",feat1:"রোল-ভিত্তিক লগইন",feat2:"অভিভাবক পোর্টাল",feat3:"ফলাফল ও মার্কশিট",feat4:"ফি ও হিসাব",addStudent:"শিক্ষার্থী যোগ করুন",addTeacher:"শিক্ষক যোগ করুন",createExam:"পরীক্ষা তৈরি করুন",updateMarksheet:"মার্কশিট আপডেট করুন",createNotice:"নোটিশ তৈরি করুন",genReport:"রিপোর্ট তৈরি করুন",classesSubjects:"শ্রেণি / বিষয়",todayAttendance:"আজকের হাজিরা",staff:"জন সহায়ক কর্মী",academicYearLab:"শিক্ষাবর্ষ",presentLab:"উপস্থিত",lateLab:"দেরি",absentLab:"অনুপস্থিত",leaveLab:"ছুটি",heroWelcome:"আজ স্কুলে যা হচ্ছে তা এখানে দেখুন।",classesLab:"টি শ্রেণি" }
 };
 const ROLES = ["Super Admin","School Admin","Principal","Teacher","Student","Guardian","Accountant","Librarian","Receptionist"];
 const NAV: [string,string][] = [["dashboard","🏠"],["portal","🎒"],["students","🎓"],["teachers","👩‍🏫"],["classes","🏫"],["sections","🧩"],["subjects","📚"],["attendance","✅"],["examinations","📝"],["marksheet","🏅"],["routine","🗓️"],["teacherSchedule","⏰"],["fees","💰"],["accounting","🧾"],["payroll","💸"],["notices","📌"],["events","🎉"],["library","📖"],["transport","🚌"],["homework","✏️"],["idcards","🪪"],["reports","📊"],["notifications","🔔"],["users","👥"],["settings","⚙️"]];
@@ -25,7 +25,7 @@ function gradeOf(p:number):[string,number]{ if(p>=80)return["A+",5]; if(p>=70)re
 
 /* ================= seed (clearly-labelled demo) ================= */
 function seed(): any {
-  const stuNames=[["Ayesha Rahman","Female","Class 6","A",1],["Tanvir Hasan","Male","Class 6","A",2],["Nusrat Jahan","Female","Class 6","B",1],["Ariful Islam","Male","Class 7","A",1],["Farhana Akter","Female","Class 7","A",2],["Sakib Chowdhury","Male","Class 7","B",1],["Mim Sultana","Female","Class 8","A",1],["Rakibul Hasan","Male","Class 8","A",2],["Sharmin Nahar","Female","Class 8","B",1],["Imran Hossain","Male","Class 9","A",1],["Tania Islam","Female","Class 9","A",2],["Hasan Mahmud","Male","Class 10","A",1]];
+  const stuNames=[["Ayesha Rahman","Female","Class 6","A",1],["Tanvir Hasan","Male","Class 6","A",2],["Nusrat Jahan","Female","Class 6","B",1],["Ariful Islam","Male","Class 7","A",1],["Farhana Akter","Female","Class 7","A",2],["Sakib Chowdhury","Male","Class 7","B",1],["Mim Sultana","Female","Class 8","A",1],["Rakibul Hasan","Male","Class 8","A",2],["Sharmin Nahar","Female","Class 8","B",1],["Imran Hossain","Male","Class 9","A",1],["Tania Islam","Female","Class 9","A",2],["Hasan Mahmud","Male","Class 10","A",1],["Rifat Karim","Male","Class 6","A",3],["Sabrina Islam","Female","Class 6","B",2],["Arman Hossain","Male","Class 7","A",3],["Priya Das","Female","Class 8","A",3],["Naimul Islam","Male","Class 9","B",1],["Fahmida Rahman","Female","Class 10","A",2]];
   const students=stuNames.map((s,i)=>({id:"STU-"+String(i+1).padStart(3,"0"),isDemo:true,name:s[0],gender:s[1],className:s[2],section:s[3],roll:s[4],father:"Father of "+String(s[0]).split(" ")[0],mother:"Mother of "+String(s[0]).split(" ")[0],guardian:"Guardian of "+String(s[0]).split(" ")[0],dob:"2012-0"+((i%9)+1)+"-15",blood:["A+","B+","O+","AB+"][i%4],phone:"017100000"+String(10+i),email:String(s[0]).toLowerCase().replace(/ /g,".")+"@demo.school",address:"Dhaka, Bangladesh",admissionDate:"2026-01-0"+((i%9)+1),group:i>8?"Science":"General",academicYear:"2026",status:"Active",photo:""}));
   const teachers:any[]=[["Rina Akter","Mathematics","Class 6",45000],["Kamrul Hasan","English","Class 7",48000],["Shirin Sultana","Bangla","Class 8",46000],["Mahbub Alam","Science","Class 9",52000],["Nasrin Begum","ICT","Class 10",50000],["Jahidul Islam","Social Science","Class 6",44000]].map((t,i)=>({id:"TCH-"+String(i+1).padStart(3,"0"),isDemo:true,name:t[0],subject:t[1],assignedClass:t[2],designation:i===0?"Senior Teacher":"Teacher",department:"Academic",qualification:"Masters",phone:"018100000"+String(10+i),email:String(t[0]).toLowerCase().replace(/ /g,".")+"@demo.school",joiningDate:"2022-01-10",salary:t[3],status:"Active",photo:"",address:"Dhaka"}));
   const subjects=["Bangla","English","Mathematics","Science","ICT","Social Science"].map((s,i)=>({id:"SUB-"+(i+1),isDemo:true,name:s,code:"10"+(i+1),type:"Core",totalMarks:100,theory:70,mcq:30,practical:0,passMarks:33,teacherId:teachers[i].id}));
@@ -33,10 +33,10 @@ function seed(): any {
   const marks:any[]=[]; students.filter(s=>s.className==="Class 6").forEach((s,si)=>subjects.forEach((sub,i)=>{const total=Math.min(98,58+((si*13+i*7)%40));marks.push({id:"MRK-"+s.id+"-"+sub.id,isDemo:true,examId:"EXM-1",studentId:s.id,subject:sub.name,theory:Math.round(total*.7),mcq:total-Math.round(total*.7),practical:0,total});}));
   const fees=students.map((s,i)=>({id:"INV-"+String(1001+i),isDemo:true,studentId:s.id,studentName:s.name,className:s.className,type:"Monthly Tuition",month:"December 2026",amount:2500,discount:i%5===0?500:0,paidAmount:i%3===0?0:2500-(i%5===0?500:0),status:i%3===0?"Due":"Paid",date:"2026-12-05"}));
   const routine:any[]=[];["Sunday","Monday","Tuesday","Wednesday","Thursday"].forEach((d,di)=>{subjects.slice(0,4).forEach((sub,i)=>routine.push({id:"RTN-"+di+"-"+i,isDemo:true,className:"Class 6",section:"A",day:d,period:i+1,start:["09:00","09:50","10:40","11:40"][i],end:["09:45","10:35","11:25","12:25"][i],subject:sub.name,teacherId:teachers[(i+di)%teachers.length].id,teacherName:teachers[(i+di)%teachers.length].name,room:"Room 10"+(i+1)}));});
-  const attendance=students.map((s,i)=>({id:"ATT-"+today()+"-"+s.id,isDemo:true,date:today(),studentId:s.id,studentName:s.name,className:s.className,section:s.section,status:i%7===3?"Absent":i%9===4?"Late":"Present"}));
-  const users=[["Super Admin","admin@demo","",""],["School Admin","schooladmin@demo","",""],["Principal","principal@demo","",""],["Teacher","teacher@demo","","TCH-001"],["Guardian","parent@demo","STU-001",""],["Student","student@demo","STU-001",""],["Accountant","accountant@demo","",""],["Librarian","librarian@demo","",""],["Receptionist","receptionist@demo","",""]].map((u,i)=>({id:"USR-"+(i+1),isDemo:true,name:u[0]+" (Demo)",email:u[1],password:"demo1234",role:u[0],linkedStudentId:u[2],linkedTeacherId:u[3],status:"Active"}));
+  const attendance=students.map((s,i)=>({id:"ATT-"+today()+"-"+s.id,isDemo:true,date:today(),studentId:s.id,studentName:s.name,className:s.className,section:s.section,status:[3,10,15].includes(i)?"Absent":i===4?"Late":i===8?"Leave":"Present"}));
+  const users=[["Super Admin","admin@demo","",""],["School Admin","schooladmin@demo","",""],["Principal","principal@demo","",""],["Teacher","teacher@demo","","TCH-001"],["Guardian","parent@demo","STU-001",""],["Student","student@demo","STU-001",""],["Accountant","accountant@demo","",""],["Librarian","librarian@demo","",""],["Receptionist","receptionist@demo","",""]].map((u,i)=>({id:"USR-"+(i+1),isDemo:true,name:"Demo "+u[0],email:u[1],password:"demo1234",role:u[0],linkedStudentId:u[2],linkedTeacherId:u[3],status:"Active"}));
   return {
-    settings:{schoolName:"Green Valley High School (Demo)",address:"House 12, Road 5, Dhaka, Bangladesh",phone:"+880 1700-000000",email:"office@demo.school",website:"",logo:"",banner:"",signature:"",seal:"",academicYear:"2026",openingTime:"09:00",closingTime:"15:00",periodDuration:45,breakTime:"11:25–11:40",workingDays:"Sunday–Thursday",passMark:33},
+    settings:{schoolName:"Green Valley High School",address:"House 12, Road 5, Dhaka, Bangladesh",phone:"+880 1700-000000",email:"office@demo.school",website:"",logo:"",banner:"",signature:"",seal:"",academicYear:"2026",openingTime:"09:00",closingTime:"15:00",periodDuration:45,breakTime:"11:25–11:40",workingDays:"Sunday–Thursday",passMark:33},
     students,teachers,subjects,exams,marks,fees,routine,attendance,users,
     classes:[6,7,8,9,10].map(n=>({id:"CLS-"+n,isDemo:true,name:"Class "+n,capacity:40,classTeacher:teachers[n-6].name,academicYear:"2026"})),
     sections:["A","B"].flatMap(sec=>[6,7,8].map(n=>({id:"SEC-"+n+sec,isDemo:true,name:sec,className:"Class "+n,capacity:40,classTeacher:teachers[n-6].name}))),
@@ -52,16 +52,27 @@ function seed(): any {
 }
 
 /* ================= cartoon mascots (pure SVG/CSS) ================= */
-function Owl({size=120}:{size?:number}){return(<svg width={size} height={size} viewBox="0 0 200 200" className="floaty" aria-label="Owl teacher mascot">
-<ellipse cx="100" cy="112" rx="62" ry="68" fill="#0d9488"/><ellipse cx="100" cy="132" rx="38" ry="44" fill="#fef3c7"/>
-<circle cx="76" cy="82" r="24" fill="#fff"/><circle cx="124" cy="82" r="24" fill="#fff"/>
-<g style={{transformOrigin:"76px 82px",animation:"blink 4s infinite"}}><circle cx="76" cy="84" r="11" fill="#123332"/><circle cx="80" cy="80" r="4" fill="#fff"/></g>
-<g style={{transformOrigin:"124px 82px",animation:"blink 4s infinite"}}><circle cx="124" cy="84" r="11" fill="#123332"/><circle cx="128" cy="80" r="4" fill="#fff"/></g>
-<polygon points="100,102 88,94 112,94" fill="#f59e0b"/><circle cx="52" cy="104" r="10" fill="#fda4af" opacity=".8"/><circle cx="148" cy="104" r="10" fill="#fda4af" opacity=".8"/>
-<path d="M40 60 Q100 18 160 60 L150 44 Q100 8 50 44 Z" fill="#123332"/><rect x="146" y="52" width="6" height="34" rx="3" fill="#f59e0b"/>
-<g style={{transformOrigin:"158px 118px",animation:"wave 1.8s ease-in-out infinite"}}><ellipse cx="162" cy="118" rx="14" ry="30" fill="#0f766e" transform="rotate(-38 162 118)"/></g>
-<ellipse cx="38" cy="122" rx="14" ry="30" fill="#0f766e" transform="rotate(30 38 122)"/>
-<path d="M78 180 h16 M106 180 h16" stroke="#f59e0b" strokeWidth="7" strokeLinecap="round"/></svg>);}
+function Owl({size=120}:{size?:number}){return(<svg width={size} height={size} viewBox="0 0 200 200" className="floaty owlsvg" aria-label="Owl teacher mascot">
+<defs><linearGradient id="owlgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#14b8a6"/><stop offset="1" stopColor="#0f766e"/></linearGradient></defs>
+<path d="M38 52 L20 26 Q48 30 58 48Z" fill="#0f766e"/><path d="M162 52 L180 26 Q152 30 142 48Z" fill="#14b8a6"/>
+<ellipse cx="100" cy="112" rx="64" ry="70" fill="url(#owlgrad)"/>
+<ellipse cx="100" cy="136" rx="38" ry="43" fill="#fef3c7"/>
+<path d="M82 128q9 8 18 0M82 144q9 8 18 0" stroke="#f59e0b" strokeWidth="4" fill="none" strokeLinecap="round"/>
+<circle cx="75" cy="84" r="25" fill="#fff"/><circle cx="125" cy="84" r="25" fill="#fff"/>
+<g style={{transformOrigin:"75px 84px",animation:"blink 4s infinite"}}><circle cx="77" cy="86" r="11" fill="#12211f"/><circle cx="81" cy="82" r="4" fill="#fff"/></g>
+<g style={{transformOrigin:"125px 84px",animation:"blink 4s infinite"}}><circle cx="127" cy="86" r="11" fill="#12211f"/><circle cx="131" cy="82" r="4" fill="#fff"/></g>
+<circle cx="75" cy="84" r="29" fill="none" stroke="#f59e0b" strokeWidth="6"/><circle cx="125" cy="84" r="29" fill="none" stroke="#f59e0b" strokeWidth="6"/>
+<path d="M104 78q-4-5-8 0" stroke="#f59e0b" strokeWidth="6" fill="none" strokeLinecap="round"/>
+<polygon points="100,108 89,99 111,99" fill="#f97316"/><circle cx="50" cy="108" r="9" fill="#fda4af"/><circle cx="150" cy="108" r="9" fill="#fda4af"/>
+<polygon points="100,14 158,38 100,60 42,38" fill="#14201e"/><path d="M72 48v16q28 14 56 0V48l-28 11z" fill="#1f2d2a"/>
+<rect x="152" y="36" width="6" height="38" rx="3" fill="#f59e0b"/><circle cx="155" cy="78" r="7" fill="#fbbf24"/>
+<g style={{transformOrigin:"160px 122px",animation:"wave 1.8s ease-in-out infinite"}}><ellipse cx="163" cy="124" rx="14" ry="31" fill="#0f766e" transform="rotate(-36 163 124)"/></g>
+<ellipse cx="37" cy="126" rx="14" ry="31" fill="#0f766e" transform="rotate(28 37 126)"/>
+<path d="M76 184v8M86 184v8M114 184v8M124 184v8" stroke="#f97316" strokeWidth="6" strokeLinecap="round"/></svg>);}
+const ICON_PATHS:any={dashboard:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",portal:"M6 3h12v18l-6-4-6 4z",students:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",teachers:"M2 4h20v12H2zM12 16v4M8 20h8",classes:"M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5",sections:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",subjects:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z",attendance:"M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2",examinations:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",marksheet:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8",routine:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4",teacherSchedule:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",fees:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",accounting:"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6",payroll:"M3 7h18v10H3zM7 12h.01M17 12h.01M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",notices:"M12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zM18 16v-5a6 6 0 1 0-12 0v5l-2 3h16z",events:"M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",library:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM8 6h8",transport:"M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M4 16h16M4 16v3M20 16v3M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",homework:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",idcards:"M3 5h18v14H3zM8 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5.5 17c.6-1.6 4.4-1.6 5 0M14 9h5M14 13h5",reports:"M4 20V10M10 20V4M16 20v-8M22 20H2",notifications:"M18 16v-5a6 6 0 1 0-12 0v5l-2 3h16zM12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2z",users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9",settings:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",cap:"M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5",shield:"M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10zM9 11.5l2 2 4-4",heart:"M12 21C7 16.5 3 13 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 13 17 16.5 12 21z",wallet:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",login:"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3",logout:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",menu:"M4 6h16M4 12h16M4 18h16",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18",sun:"M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",plus:"M12 5v14M5 12h14",more:"M5 12h.01M12 12h.01M19 12h.01",calendar:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4M9 14l2 2 4-4"};
+function Icon({name,size=22}:{name:string,size?:number}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON_PATHS[name]||ICON_PATHS.dashboard}/></svg>);}
+function StarMascot({size=54}:{size?:number}){return(<svg width={size} height={size} viewBox="0 0 100 100" className="bouncy" aria-hidden><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="#fbbf24" stroke="#f59e0b" strokeWidth="3" strokeLinejoin="round"/><circle cx="41" cy="46" r="4" fill="#78350f"/><circle cx="59" cy="46" r="4" fill="#78350f"/><path d="M41 58q9 8 18 0" stroke="#78350f" strokeWidth="4" fill="none" strokeLinecap="round"/><circle cx="33" cy="55" r="5" fill="#fda4af"/><circle cx="67" cy="55" r="5" fill="#fda4af"/></svg>);}
+function Balloon({color="#8b7cf6",size=54,style}:any){return(<svg width={size} height={size*1.5} viewBox="0 0 60 90" style={style} className="floaty" aria-hidden><ellipse cx="30" cy="28" rx="24" ry="27" fill={color}/><circle cx="22" cy="26" r="3" fill="#1e1b4b"/><circle cx="38" cy="26" r="3" fill="#1e1b4b"/><path d="M23 36q7 6 14 0" stroke="#1e1b4b" strokeWidth="3" fill="none" strokeLinecap="round"/><circle cx="16" cy="34" r="4" fill="#fda4af" opacity=".8"/><circle cx="44" cy="34" r="4" fill="#fda4af" opacity=".8"/><polygon points="30,58 25,52 35,52" fill={color}/><path d="M30 58q-6 8 0 14t0 16" stroke="#94a3b8" strokeWidth="2" fill="none"/></svg>);}
 function SunBalloon(){return(<div style={{position:"relative",height:110}} aria-hidden>
 <svg width="86" height="86" viewBox="0 0 100 100" style={{position:"absolute",left:0,top:0,animation:"spinSlow 26s linear infinite"}}><g stroke="#f59e0b" strokeWidth="6" strokeLinecap="round">{[0,45,90,135,180,225,270,315].map(a=><line key={a} x1="50" y1="4" x2="50" y2="16" transform={`rotate(${a} 50 50)`}/>)}</g></svg>
 <svg width="86" height="86" viewBox="0 0 100 100" style={{position:"absolute",left:0,top:0}}><circle cx="50" cy="50" r="27" fill="#fcd34d"/><circle cx="41" cy="47" r="4" fill="#92400e"/><circle cx="59" cy="47" r="4" fill="#92400e"/><path d="M39 59 Q50 69 61 59" stroke="#92400e" strokeWidth="4" fill="none" strokeLinecap="round"/><circle cx="34" cy="56" r="5" fill="#fda4af"/><circle cx="66" cy="56" r="5" fill="#fda4af"/></svg>
@@ -99,12 +110,12 @@ const PREFIX:any={students:"STU",teachers:"TCH",classes:"CLS",sections:"SEC",sub
 export default function App(){
   const [db,setDb]=useState<any>(null);
   const [user,setUser]=useState<any>(null);
-  const [lang,setLang]=useState("en");
-  const [dark,setDark]=useState(false);
+  const [lang,setLang]=useState("bn");
+  const [dark,setDark]=useState(true);
   const [mod,setMod]=useState("dashboard");
   const [toast,setToast]=useState<any>(null);
   const [query,setQuery]=useState("");
-  const [sidebar,setSidebar]=useState(true);
+  const [sidebar,setSidebar]=useState(false);
   const [modal,setModal]=useState<any>(null); // {coll,record,fields,title}
   const [printNode,setPrintNode]=useState<any>(null);
   const t=(k:string)=> (L[lang]&&L[lang][k])||L.en[k]||k;
@@ -112,10 +123,10 @@ export default function App(){
   const showToast=(msg:string,err=false)=>{setToast({msg,err});setTimeout(()=>setToast(null),3600);};
 
   useEffect(()=>{ try{
-    const raw=localStorage.getItem("sms_db_v1"); const d=raw?JSON.parse(raw):seed();
+    const raw=localStorage.getItem("sms_db_v1"); const d=raw?JSON.parse(raw):seed(); if(d.settings&&d.settings.schoolName==="Green Valley High School (Demo)")d.settings.schoolName="Green Valley High School"; (d.users||[]).forEach((u:any)=>{if(u.isDemo&&/\(Demo\)$/.test(u.name))u.name="Demo "+u.role;});
     if(!raw)localStorage.setItem("sms_db_v1",JSON.stringify(d));
-    if(window.innerWidth<=900)setSidebar(false); setDb(d); setLang(localStorage.getItem("sms_lang")||"en"); setDark(localStorage.getItem("sms_theme")==="dark");
-    const sess=localStorage.getItem("sms_session"); if(sess){const u=d.users.find((x:any)=>x.id===sess&&x.status==="Active"); if(u)setUser(u);}
+    if(window.innerWidth<=900)setSidebar(false); setDb(d); setLang(localStorage.getItem("sms_lang")||"bn"); setDark(localStorage.getItem("sms_theme")!=="light");
+    const sess=localStorage.getItem("sms_session")||sessionStorage.getItem("sms_session"); if(sess){const u=d.users.find((x:any)=>x.id===sess&&x.status==="Active"); if(u)setUser(u);}
   }catch(e){ setDb(seed()); } },[]);
   useEffect(()=>{ if(db) localStorage.setItem("sms_db_v1",JSON.stringify(db)); },[db]);
   useEffect(()=>{ localStorage.setItem("sms_lang",lang); },[lang]);
@@ -181,51 +192,62 @@ export default function App(){
     const keys=Object.keys(rows[0]).filter(k=>k!=="photo"&&k!=="password");
     const csv=[keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n");
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));a.download=coll+".csv";a.click(); }
-  function logout(){ setUser(null); localStorage.removeItem("sms_session"); setMod("dashboard"); }
+  function logout(){ setUser(null); localStorage.removeItem("sms_session"); sessionStorage.removeItem("sms_session"); setMod("dashboard"); }
 
   if(!db) return <div style={{padding:40}}><div className="glass card" style={{maxWidth:520,margin:"12vh auto",textAlign:"center"}}><Owl size={110}/><h2>Loading…</h2><div className="muted">School ERP</div></div></div>;
   const S=db.settings;
-  if(!user) return <Landing db={db} setDb={setDb} setUser={(u:any)=>{setUser(u);localStorage.setItem("sms_session",u.id);}} lang={lang} setLang={setLang} dark={dark} setDark={setDark} t={t} showToast={showToast} toast={toast}/>;
+  if(!user) return <Landing db={db} setDb={setDb} setUser={(u:any,remember=true)=>{setUser(u);(remember?localStorage:sessionStorage).setItem("sms_session",u.id);}} lang={lang} setLang={setLang} dark={dark} setDark={setDark} t={t} showToast={showToast} toast={toast}/>;
 
   const navItems=NAV.filter(([m])=>allowed(m));
   const searchResults=query.trim()? [...visible("students").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"🎓 "+s.name+" · "+s.className,mod:"students"})),...visible("teachers").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"👩‍🏫 "+s.name+" · "+s.subject,mod:"teachers"})),...visible("notices").filter((s:any)=>s.title.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"📌 "+s.title,mod:"notices"}))].slice(0,8):[];
   const ctx={db,setDb,user,lang,t,num,visible,canWrite,saveRecord,deleteRecord,exportCsv,doPrint,showToast,setModal,setMod,linkedStudent,linkedTeacher,allowed};
 
+  const initials=user.name.split(" ").filter(Boolean).slice(0,2).map((w:string)=>w[0]).join("").toUpperCase();
+  const bottomNav=[["dashboard"],["marksheet"],["notices"],["fees"]].filter(([m])=>allowed(m));
   return (<div className={dark?"dark":""}>
     <div className="shell">
-      <aside className={"glass sidebar "+(sidebar?"open":"closed")}>
+      <aside className={"sidebar "+(sidebar?"open":"closed")}>
         <div className="brand">
-          {S.logo?<img className="logo" src={S.logo} alt="logo"/>:<div className="logo">🎓</div>}
+          {S.logo?<img className="logo" src={S.logo} alt="logo"/>:<div className="logo"><Icon name="cap" size={28}/></div>}
           <div className="brandtext"><div style={{fontWeight:900,lineHeight:1.15}}>{S.schoolName}</div><div className="small muted">{user.name} · {user.role}</div></div>
         </div>
-        {navItems.map(([m,ic])=>(<button key={m} className={"navitem "+(mod===m?"active":"")} onClick={()=>{setMod(m);if(window.innerWidth<=900)setSidebar(false);}}><span className="ic">{ic}</span><span className="navlabel">{t(m)}</span></button>))}
-        <div style={{borderTop:"1px solid rgba(20,184,166,.25)",marginTop:14,paddingTop:12}}>
-          <button className="navitem" onClick={logout}><span className="ic">🚪</span><span className="navlabel">{t("logout")}</span></button>
+        <nav className="navscroll">
+        {navItems.map(([m])=>(<button key={m} title={t(m)} className={"navitem "+(mod===m?"active":"")} onClick={()=>{setMod(m);if(window.innerWidth<=900)setSidebar(false);}}><span className="ic"><Icon name={m}/></span><span className="navlabel">{t(m)}</span></button>))}
+        </nav>
+        <div className="sidefoot">
+          <div className="sideavatar" title={user.name+" · "+user.role}>{initials}</div>
+          <div className="brandtext" style={{flex:1,minWidth:0}}><div style={{fontWeight:800,whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis"}}>{user.name}</div><div className="small muted">{user.role}</div></div>
+          <button className="logoutbtn" title={t("logout")} onClick={logout}><Icon name="logout" size={20}/></button>
         </div>
       </aside>
       {sidebar&&<div className="scrim" onClick={()=>setSidebar(false)} aria-hidden/>}
       <main className="main">
-        <div className="glass topbar">
-          <div className="flex"><button className="btn ghost sm" onClick={()=>setSidebar(!sidebar)}>☰</button>
-            <div><div style={{fontWeight:900,fontSize:19}}>{t(mod)}</div><div className="small muted">{t("welcome")}, {user.name} · <span className="pill">{user.role}</span>{db.students.some((s:any)=>s.isDemo)&&<span className="pill gold" style={{marginLeft:6}}>{t("demo")}</span>}</div></div>
+        <div className="topbar">
+          <button className="iconbtn" aria-label="Menu" onClick={()=>setSidebar(!sidebar)}><Icon name="menu"/></button>
+          <div className="searchbox">
+            <span className="searchic"><Icon name="search" size={19}/></span>
+            <input placeholder={t("search")} value={query} onChange={e=>setQuery(e.target.value)}/>
+            {searchResults.length>0&&<div className="glass searchresults">{searchResults.map((r:any,i:number)=><div key={i} className="demoacc" onClick={()=>{setMod(r.mod);setQuery("");}}>{r.label}</div>)}</div>}
           </div>
-          <div className="flex wrap topactions">
-            <div className="searchbox" style={{position:"relative",minWidth:230,flex:1}}>
-              <input placeholder={t("search")} value={query} onChange={e=>setQuery(e.target.value)}/>
-              {searchResults.length>0&&<div className="glass" style={{position:"absolute",top:48,left:0,right:0,zIndex:60,padding:8,background:"var(--glass2)"}}>{searchResults.map((r:any,i:number)=><div key={i} className="demoacc" onClick={()=>{setMod(r.mod);setQuery("");}}>{r.label}</div>)}</div>}
-            </div>
-            <button className="btn ghost sm" onClick={()=>setLang(lang==="bn"?"en":"bn")}>{lang==="bn"?"English":"বাংলা"}</button>
-            <button className="btn ghost sm" onClick={()=>setDark(!dark)}>{dark?"☀️":"🌙"}</button>
-            <button className="btn ghost sm" onClick={()=>setMod("notifications")}>🔔 {visible("notifications").filter((n:any)=>!n.read).length||""}</button>
-            <button className="btn coral sm" onClick={logout}>{t("logout")}</button>
+          <div className="flex topactions">
+            {db.students.some((s:any)=>s.isDemo)&&<span className="pill gold demopill">{t("demo")}</span>}
+            <button className="langbtn" onClick={()=>setLang(lang==="bn"?"en":"bn")}><Icon name="globe" size={19}/> {lang==="bn"?"EN":"বাংলা"}</button>
+            <button className="iconbtn" aria-label="Theme" onClick={()=>setDark(!dark)}><Icon name={dark?"sun":"moon"}/></button>
+            <button className="iconbtn" aria-label="Notifications" onClick={()=>setMod("notifications")}><Icon name="notifications"/>{visible("notifications").filter((n:any)=>!n.read).length>0&&<span className="notifbadge">{num(visible("notifications").filter((n:any)=>!n.read).length)}</span>}</button>
+            <button className="iconbtn danger" aria-label={t("logout")} title={t("logout")} onClick={logout}><Icon name="logout"/></button>
           </div>
         </div>
-        {(user.role==="Guardian")&&<div className="glass card" style={{marginBottom:14,padding:"12px 18px"}}>🛡️ {t("childOnly")} {linkedStudent&&<b>({linkedStudent.name} · {linkedStudent.id} · {linkedStudent.className}-{linkedStudent.section})</b>}</div>}
-        {(user.role==="Student")&&<div className="glass card" style={{marginBottom:14,padding:"12px 18px"}}>🛡️ {t("ownOnly")}</div>}
-        {(user.role==="Teacher")&&<div className="glass card" style={{marginBottom:14,padding:"12px 18px"}}>🛡️ {t("teacherScope")} {linkedTeacher&&<b>({linkedTeacher.assignedClass})</b>}</div>}
+        <div className="pagetitle"><h1>{t(mod)}</h1><span className="pill">{user.role}</span></div>
+        {(user.role==="Guardian")&&<div className="glass card scopebanner">🛡️ {t("childOnly")} {linkedStudent&&<b>({linkedStudent.name} · {linkedStudent.id} · {linkedStudent.className}-{linkedStudent.section})</b>}</div>}
+        {(user.role==="Student")&&<div className="glass card scopebanner">🛡️ {t("ownOnly")}</div>}
+        {(user.role==="Teacher")&&<div className="glass card scopebanner">🛡️ {t("teacherScope")} {linkedTeacher&&<b>({linkedTeacher.assignedClass})</b>}</div>}
         <Page mod={mod} ctx={ctx}/>
         <BusStrip/>
       </main>
+      <nav className="bottomnav">
+        {bottomNav.map(([m])=>(<button key={m} className={mod===m?"active":""} onClick={()=>setMod(m)}><Icon name={m} size={21}/><span>{t(m)}</span></button>))}
+        <button onClick={()=>setSidebar(true)}><Icon name="more" size={21}/><span>{lang==="bn"?"আরও":"More"}</span></button>
+      </nav>
     </div>
     {modal&&<RecordModal modal={modal} close={()=>setModal(null)} ctx={ctx}/>}
     {toast&&<div className={"toast "+(toast.err?"err":"")}>{toast.msg}</div>}
@@ -237,67 +259,74 @@ export default function App(){
 function Landing({db,setDb,setUser,lang,setLang,dark,setDark,t,showToast,toast}:any){
   const [email,setEmail]=useState(""); const [password,setPassword]=useState("");
   const [mode,setMode]=useState("login"); const [demoEmail,setDemoEmail]=useState(""); const [form,setForm]=useState<any>({name:"",email:"",password:"",schoolName:""});
+  const [remember,setRemember]=useState(true); const [showPw,setShowPw]=useState(false);
   const demoUsers=db.users.filter((u:any)=>u.isDemo);
+  const roleBn:any={"Super Admin":"সুপার অ্যাডমিন","School Admin":"স্কুল অ্যাডমিন","Principal":"অধ্যক্ষ","Teacher":"শিক্ষক","Student":"শিক্ষার্থী","Guardian":"অভিভাবক","Accountant":"হিসাবরক্ষক","Librarian":"গ্রন্থাগারিক","Receptionist":"অভ্যর্থনা"};
+  const num=(v:any)=> lang==="bn"? String(v).replace(/[0-9]/g,(d:string)=>"০১২৩৪৫৬৭৮৯"[Number(d)]) : String(v);
   function login(e:any){e.preventDefault();
     const u=db.users.find((x:any)=>x.email.toLowerCase()===email.trim().toLowerCase()&&x.password===password&&x.status==="Active");
-    if(!u){showToast(lang==="bn"?"ভুল ইমেইল বা পাসওয়ার্ড":"Invalid email or password",true);return;}
-    setUser(u); showToast((lang==="bn"?"স্বাগতম, ":"Welcome, ")+u.name);}
+    if(!u){showToast(lang==="bn"?"ভুল ইউজারনেম বা পাসওয়ার্ড":"Invalid username or password",true);return;}
+    setUser(u,remember); showToast((lang==="bn"?"স্বাগতম, ":"Welcome, ")+u.name);}
   function demoLogin(){const u=demoUsers.find((x:any)=>x.email===(demoEmail||demoUsers[0]?.email));
-    if(!u)return; setEmail(u.email); setPassword("demo1234"); setUser(u);
+    if(!u)return; setEmail(u.email); setPassword("demo1234"); setUser(u,remember);
     showToast((lang==="bn"?"স্বাগতম, ":"Welcome, ")+u.name);}
   function createSchool(e:any){e.preventDefault();
     if(!form.name||!form.email||form.password.length<6||!form.schoolName){showToast(lang==="bn"?"সব ঘর পূরণ করুন (পাসওয়ার্ড কমপক্ষে ৬ অক্ষর)":"Fill all fields (password at least 6 characters)",true);return;}
     if(db.users.some((u:any)=>!u.isDemo&&u.email.toLowerCase()===form.email.trim().toLowerCase())){showToast("Email already exists",true);return;}
     const admin={id:uid("USR"),name:form.name,email:form.email.trim(),password:form.password,role:"Super Admin",linkedStudentId:"",linkedTeacherId:"",status:"Active",isDemo:false};
     setDb((d:any)=>({...d,users:[admin,...d.users.filter((u:any)=>!u.isDemo)],settings:{...d.settings,schoolName:form.schoolName}}));
-    setUser(admin); showToast(lang==="bn"?"স্কুল তৈরি হয়েছে! ডেমো অ্যাকাউন্ট মুছে ফেলা হয়েছে।":"School created! Demo accounts removed.");}
-  const confettiColors=["#14b8a6","#fb7185","#f59e0b","#38bdf8","#a78bfa"];
+    setUser(admin,true); showToast(lang==="bn"?"স্কুল তৈরি হয়েছে! ডেমো অ্যাকাউন্ট মুছে ফেলা হয়েছে।":"School created! Demo accounts removed.");}
   return(<div className={dark?"dark":""}><div className="landing">
-    <div className="flex between wrap" style={{marginBottom:18}}>
-      <div className="flex">{db.settings.logo?<img className="logo" src={db.settings.logo} alt="logo"/>:<div className="logo">🎓</div>}<div style={{fontWeight:900,fontSize:20}}>{db.settings.schoolName}</div></div>
-      <div className="flex"><button className="btn ghost sm" onClick={()=>setLang(lang==="bn"?"en":"bn")}>{lang==="bn"?"English":"বাংলা"}</button><button className="btn ghost sm" onClick={()=>setDark(!dark)}>{dark?"☀️ Light":"🌙 Dark"}</button></div>
+    <Balloon color="#38bdf8" size={44} style={{position:"absolute",left:"6%",top:-14,opacity:.9}}/>
+    <Balloon color="#8b7cf6" size={48} style={{position:"absolute",left:"45%",top:120,opacity:.95}}/>
+    <div className="landingtools">
+      <button className="langbtn" onClick={()=>setLang(lang==="bn"?"en":"bn")}><Icon name="globe" size={18}/> {lang==="bn"?"EN":"বাংলা"}</button>
+      <button className="iconbtn" aria-label="Theme" onClick={()=>setDark(!dark)}><Icon name={dark?"sun":"moon"} size={20}/></button>
     </div>
-    <div className="grid landinggrid" style={{gridTemplateColumns:"minmax(0,1.25fr) minmax(300px,380px)",alignItems:"start"}}>
-      <section className="glass hero">
-        {Array.from({length:22}).map((_,i)=>(<span key={i} className="confetti" style={{left:(i*47)%100+"%",background:confettiColors[i%5],animationDuration:(5+(i%6))+"s",animationDelay:(i*.37)+"s"}}/>))}
-        <div style={{textAlign:"center",padding:"10px 0 4px"}}>
-          <Owl size={170}/>
-          <h1 style={{fontSize:38,marginTop:6}}>{t("landingTitle")}</h1>
-          <div className="flex wrap" style={{justifyContent:"center",marginTop:18,gap:10}}>
-            {[["🎓",t("students")],["✅",t("attendance")],["🏅",t("marksheet")],["💰",t("fees")]].map(([ic,lab],i)=>(<span key={i} className="glass" style={{padding:"10px 16px",borderRadius:999,fontWeight:800}}><span className="bouncy" style={{display:"inline-block",marginRight:7}}>{ic}</span>{lab}</span>))}
-          </div>
-          <div style={{maxWidth:340,margin:"18px auto 0"}}><SunBalloon/></div>
+    <div className="grid landinggrid">
+      <section className="landinghero">
+        <div className="owlwrap"><Owl size={190}/><span className="herostar"><StarMascot size={72}/></span></div>
+        <h1 className="landingh1">{t("landingTitle")}<br/><span className="gradtext">{t("landingTitle2")}</span></h1>
+        <div className="featpills">
+          {[["shield",t("feat1")],["heart",t("feat2")],["marksheet",t("feat3")],["wallet",t("feat4")]].map(([ic,lab],i)=>(
+            <span key={i} className="featpill"><span className="featic"><Icon name={ic} size={19}/></span>{lab}</span>))}
         </div>
-        <BusStrip/>
+        <div className="landingbrand">{db.settings.logo?<img className="logo" src={db.settings.logo} alt="logo"/>:<span className="logo"><Icon name="cap" size={26}/></span>}<div><b>{db.settings.schoolName}</b><div className="small muted">{t("academicYearLab")} {num(db.settings.academicYear)}</div></div></div>
       </section>
       <section className="glass card logincard">
         {mode==="login"?<>
-          <h2 style={{margin:"0 0 12px",fontSize:20}}>🔐 {t("login")}</h2>
+          <div className="loginhead"><span className="loginic"><Icon name="login" size={24}/></span><h2>{t("welcome")} 👋</h2></div>
           <form onSubmit={login}>
-            <label>{t("email")}</label><input value={email} onChange={e=>setEmail(e.target.value)} placeholder="admin@demo" required style={{marginBottom:9}}/>
-            <label>{t("password")}</label><input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="••••••••" required style={{marginBottom:11}}/>
-            <button className="btn" style={{width:"100%",padding:11,fontSize:15}}>{t("login")} →</button>
+            <label>{t("username")} *</label>
+            <input value={email} onChange={e=>setEmail(e.target.value)} placeholder={lang==="bn"?"যেমন: parent@demo":"e.g. parent@demo"} required/>
+            <label style={{marginTop:16}}>{t("password")} *</label>
+            <div className="pwfield"><input type={showPw?"text":"password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder={lang==="bn"?"আপনার পাসওয়ার্ড":"Your password"} required/>
+              <button type="button" aria-label="Show password" onClick={()=>setShowPw(!showPw)}><Icon name="eye" size={20}/></button></div>
+            <label className="checklabel remember"><input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)}/>{t("remember")}</label>
+            <button className="btn loginbtn"><Icon name="login" size={20}/> {lang==="bn"?"লগইন করুন":t("login")}</button>
           </form>
           {demoUsers.length>0&&<div className="demologin">
-            <label htmlFor="demo-role">🧪 {t("demoLogins")}</label>
+            <label htmlFor="demo-role">✨ {t("demoLogins")} ({t("password")}: demo{num(1234)})</label>
             <div className="demologinrow">
               <select id="demo-role" aria-label={t("selectDemoRole")} value={demoEmail||demoUsers[0].email} onChange={e=>setDemoEmail(e.target.value)}>
-                {demoUsers.map((u:any)=>(<option key={u.id} value={u.email}>{u.role} · {u.email}</option>))}
+                {demoUsers.map((u:any)=>(<option key={u.id} value={u.email}>{lang==="bn"?(roleBn[u.role]||u.role):u.role} — {u.email}</option>))}
               </select>
-              <button type="button" className="btn sm" onClick={demoLogin}>{t("demoLoginBtn")} →</button>
+              <button type="button" className="btn" onClick={demoLogin}><Icon name="login" size={18}/> {t("demoLoginBtn")}</button>
             </div>
           </div>}
-          <button className="btn gold sm" style={{width:"100%",marginTop:10}} onClick={()=>setMode("create")}>🏫 {t("createSchool")}</button>
+          <button className="createlink" onClick={()=>setMode("create")}>{t("createSchool")}</button>
+          <div className="forgotnote"><Icon name="lock" size={16}/> {t("forgot")}</div>
         </>:<>
-          <h2>🏫 {t("createSchool")}</h2><p className="small muted">{t("createSchoolNote")}</p>
+          <div className="loginhead"><span className="loginic"><Icon name="cap" size={24}/></span><h2>{t("createSchool")}</h2></div>
+          <p className="small muted">{t("createSchoolNote")}</p>
           <form onSubmit={createSchool}>
-            <label>{t("schoolName")}</label><input value={form.schoolName} onChange={e=>setForm({...form,schoolName:e.target.value})} required style={{marginBottom:12}}/>
-            <label>{t("yourName")}</label><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required style={{marginBottom:12}}/>
-            <label>{t("email")}</label><input value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required style={{marginBottom:12}}/>
-            <label>{t("password")}</label><input type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required style={{marginBottom:16}}/>
-            <button className="btn" style={{width:"100%",padding:14}}>{t("createAccount")}</button>
+            <label>{t("schoolName")} *</label><input value={form.schoolName} onChange={e=>setForm({...form,schoolName:e.target.value})} required/>
+            <label style={{marginTop:14}}>{t("yourName")} *</label><input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} required/>
+            <label style={{marginTop:14}}>{t("username")} *</label><input value={form.email} onChange={e=>setForm({...form,email:e.target.value})} required/>
+            <label style={{marginTop:14}}>{t("password")} *</label><input type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/>
+            <button className="btn loginbtn" style={{marginTop:18}}>{t("createAccount")}</button>
           </form>
-          <button className="btn ghost" style={{width:"100%",marginTop:12}} onClick={()=>setMode("login")}>← {t("backToLogin")}</button>
+          <button className="createlink" onClick={()=>setMode("login")}>← {t("backToLogin")}</button>
         </>}
       </section>
     </div>
@@ -364,14 +393,31 @@ function Dashboard({ctx}:any){
     ["💰",t("income"),money(income),"#0d9488","fees"],["🧾",t("expenses"),money(expenses),"#a78bfa","accounting"],["⏳",t("pendingFees"),money(pending),"#fb923c","fees"]];
   const byClass:[string,number][]=db.classes.map((c:any)=>[c.name.replace("Class ","C"),students.filter((s:any)=>s.className===c.name).length]);
   const months=["Jul","Aug","Sep","Oct","Nov","Dec"];
+  const attPct=att.length?Math.round(att.filter((a:any)=>a.status==="Present"||a.status==="Late").length/att.length*100):0;
+  const primaryKpis:any[]=[
+    ["students",t("totalStudents"),num(students.length),num(db.classes.length)+" "+t("classesLab"),"linear-gradient(135deg,#14b8a6,#22c55e)","students"],
+    ["teachers",t("totalTeachers"),num(teachers.length),num(3)+" "+t("staff"),"linear-gradient(135deg,#fb923c,#f43f5e)","teachers"],
+    ["classes",t("classesSubjects"),num(db.classes.length)+" / "+num(db.subjects.length),t("academicYearLab")+" "+num(db.settings.academicYear),"linear-gradient(135deg,#0ea5e9,#2563eb)","classes"],
+    ["calendar",t("todayAttendance"),num(attPct)+"%",num(att.filter((a:any)=>a.status==="Present").length)+" "+t("presentLab")+" · "+num(att.filter((a:any)=>a.status==="Late").length)+" "+t("lateLab")+" · "+num(att.filter((a:any)=>a.status==="Absent").length)+" "+t("absentLab")+" · "+num(att.filter((a:any)=>a.status==="Leave").length)+" "+t("leaveLab"),"linear-gradient(135deg,#14b8a6,#0d9488)","attendance"]];
+  const roleBn:any={"Super Admin":"সুপার অ্যাডমিন","School Admin":"স্কুল অ্যাডমিন","Principal":"অধ্যক্ষ","Teacher":"শিক্ষক","Student":"শিক্ষার্থী","Guardian":"অভিভাবক","Accountant":"হিসাবরক্ষক","Librarian":"গ্রন্থাগারিক","Receptionist":"অভ্যর্থনা"};
   return(<div>
-    <section className="glass hero" style={{marginBottom:18}}>
-      <div className="flex wrap between"><div className="flex wrap"><Owl size={104}/><div><h1>{db.settings.schoolName}</h1><div className="muted">{t("welcome")}, <b>{user.name}</b> ({user.role}) · {new Date().toLocaleDateString(lang==="bn"?"bn-BD":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div>
-      <div className="flex wrap" style={{marginTop:12}}><span className="small muted" style={{fontWeight:800}}>{t("quick")}:</span>
-      {[["🎓 +","students"],["👩‍🏫 +","teachers"],["📝","examinations"],["🏅","marksheet"],["📌","notices"],["📊","reports"]].map(([lab,m],i)=><button key={i} className="btn ghost sm wiggle" onClick={()=>setMod(m)}>{lab} {t(m)}</button>)}</div></div></div>
-      <div className="heroart" style={{minWidth:230,flex:"0 1 300px"}}><SunBalloon/></div></div>
+    <section className="dashhero">
+      <div className="dashherotext">
+        <h1>{db.settings.schoolName}</h1>
+        <p>{t("welcome")}, {user.name} ({lang==="bn"?(roleBn[user.role]||user.role):user.role})। {t("heroWelcome")}</p>
+        <div className="quickpills">
+          {[["plus",t("addStudent"),"students"],["teachers",t("addTeacher"),"teachers"],["examinations",t("createExam"),"examinations"],["marksheet",t("updateMarksheet"),"marksheet"],["notices",t("createNotice"),"notices"],["reports",t("genReport"),"reports"]].filter(([, ,m])=>ctx.allowed(m)).map(([ic,lab,m],i)=>(
+            <button key={i} className="quickpill" onClick={()=>setMod(m)}><Icon name={ic} size={18}/>{lab}</button>))}
+        </div>
+      </div>
+      <div className="dashowl"><Owl size={190}/><span className="dashstar"><StarMascot size={66}/></span></div>
     </section>
-    <div className="grid kpis" style={{marginBottom:18}}>{kpis.map(([ic,lab,val,col,m],i)=>(
+    <div className="grid kpis primarykpis">{primaryKpis.map(([ic,lab,val,sub,grad,m],i)=>(
+      <div key={i} className="glass kpi primarykpi" style={{animationDelay:(i*.06)+"s"}} onClick={()=>ctx.allowed(m)&&setMod(m)}>
+        <div className="kpitop"><div className="lab">{lab}</div><span className="kpiic" style={{background:grad}}><Icon name={ic} size={24}/></span></div>
+        <div className="num">{val}</div><div className="kpisub">{sub}</div></div>))}
+    </div>
+    <div className="grid kpis" style={{marginBottom:18}}>{kpis.slice(4).map(([ic,lab,val,col,m],i)=>(
       <div key={i} className="glass kpi" style={{animationDelay:(i*.06)+"s",cursor:"pointer"}} onClick={()=>ctx.allowed(m)&&setMod(m)}>
         <div className="bubble" style={{background:col}}/><div style={{fontSize:28}} className="bouncy">{ic}</div>
         <div className="num">{typeof val==="number"?num(val):val}</div><div className="lab">{lab}</div></div>))}
@@ -413,7 +459,8 @@ function GenericModule({mod,ctx}:any){
   function slip(p:any){doPrint(<div><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><h2>Salary Slip · {p.month}</h2></div>
     <table><tbody>{[["Teacher",p.teacherName+" ("+p.teacherId+")"],["Basic",money(p.basic)],["Allowances",money(p.allowance)],["Bonus",money(p.bonus)],["Deductions","-"+money(p.deduction)],["Net Salary",money(p.net)],["Status",p.status]].map(([k,v],i)=><tr key={i}><th style={{textAlign:"left"}}>{k}</th><td>{v}</td></tr>)}</tbody></table>
     <p style={{marginTop:48}}>___________________<br/>Principal Signature</p></div>);}
-  return(<div className="glass card">
+  return(<div className="glass card modulecard">
+    <div className="modulehead"><span className="moduleic"><Icon name={mod} size={24}/></span><div><h2>{t(mod)}</h2><div className="small muted">{rows.length} {lang==="bn"?"টি রেকর্ড":"records"}</div></div></div>
     <div className="toolbar"><div className="grow"><input placeholder={"🔎 "+(lang==="bn"?"খুঁজুন…":"Search…")} value={q} onChange={e=>setQ(e.target.value)}/></div>
       {mod==="routine"&&<select style={{width:170}} value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All Classes</option>{["Class 6","Class 7","Class 8","Class 9","Class 10"].map(c=><option key={c}>{c}</option>)}</select>}
       <button className="btn ghost sm" onClick={()=>exportCsv(cfg.coll,rows)}>⬇ {t("exportCsv")}</button>
