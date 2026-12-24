@@ -7,7 +7,7 @@ const L: any = {
   bn: { dashboard:"ড্যাশবোর্ড",students:"শিক্ষার্থী",teachers:"শিক্ষক",classes:"শ্রেণি",sections:"শাখা",subjects:"বিষয়",attendance:"হাজিরা",examinations:"পরীক্ষা",marksheet:"মার্কশিট",routine:"ক্লাস রুটিন",teacherSchedule:"শিক্ষকের সূচি",fees:"ফি ব্যবস্থাপনা",accounting:"হিসাব",payroll:"বেতন",notices:"নোটিশ বোর্ড",events:"অনুষ্ঠান",library:"লাইব্রেরি",transport:"পরিবহন",homework:"বাড়ির কাজ",idcards:"আইডি কার্ড",reports:"রিপোর্ট",users:"ব্যবহারকারী",settings:"সেটিংস",notifications:"বিজ্ঞপ্তি",portal:"আমার পোর্টাল",logout:"লগআউট",login:"লগইন",search:"খুঁজুন…",add:"নতুন যোগ করুন",edit:"সম্পাদনা",del:"মুছুন",save:"সংরক্ষণ",cancel:"বাতিল",exportCsv:"CSV ডাউনলোড",print:"প্রিন্ট / PDF",welcome:"আবার স্বাগতম",demo:"ডেমো ডেটা",totalStudents:"মোট শিক্ষার্থী",totalTeachers:"মোট শিক্ষক",totalClasses:"মোট শ্রেণি",totalSubjects:"মোট বিষয়",presentToday:"আজ উপস্থিত",absentToday:"আজ অনুপস্থিত",income:"মাসিক আয়",expenses:"খরচ",pendingFees:"বকেয়া ফি",upcomingExams:"আসন্ন পরীক্ষা",upcomingEvents:"আসন্ন অনুষ্ঠান",recentAdmissions:"সাম্প্রতিক ভর্তি",recentActivity:"সাম্প্রতিক কার্যক্রম",quick:"দ্রুত কাজ",landingTitle:"আপনার পুরো স্কুল,",landingTitle2:"একটি নিরাপদ লগইনেই।",landingSub:"শিক্ষার্থী, শিক্ষক, হাজিরা, পরীক্ষা, মার্কশিট, ফি, বেতন, লাইব্রেরি, পরিবহন ও পোর্টাল — সবার জন্য নিরাপদ রোল-ভিত্তিক লগইনসহ।",demoLogins:"ডেমো লগইন",selectDemoRole:"ডেমো ভূমিকা বেছে নিন",demoLoginBtn:"ডেমো লগইন",password:"পাসওয়ার্ড",email:"ইমেইল",createSchool:"Super Admin অ্যাকাউন্ট তৈরি করুন",createSchoolNote:"আসল সুপার অ্যাডমিন তৈরি করলে সব ডেমো অ্যাকাউন্ট মুছে যাবে।",schoolName:"স্কুলের নাম",yourName:"আপনার নাম",createAccount:"সুপার অ্যাডমিন তৈরি করে প্রবেশ করুন",backToLogin:"লগইনে ফিরুন",noData:"কোনো রেকর্ড পাওয়া যায়নি।",actions:"কাজ",status:"অবস্থা",collect:"আদায়",receipt:"রসিদ",pay:"পরিশোধ",slip:"স্লিপ",saveAttendance:"হাজিরা সংরক্ষণ",saveMarks:"নম্বর সংরক্ষণ",merit:"মেধা তালিকা",download:"ডাউনলোড",clearDemo:"ডেমো ডেটা মুছুন",backup:"ব্যাকআপ (JSON)",restore:"ব্যাকআপ ফেরত আনুন",logo:"স্কুলের লোগো",uploadLogo:"লোগো আপলোড",remove:"মুছুন",role:"ভূমিকা",linkedStudent:"সংযুক্ত শিক্ষার্থীর আইডি (অভিভাবক/শিক্ষার্থী)",linkedTeacher:"সংযুক্ত শিক্ষকের আইডি (শিক্ষক)",childOnly:"আপনি শুধু আপনার সংযুক্ত সন্তানের তথ্য দেখতে পারবেন।",ownOnly:"আপনি শুধু নিজের তথ্য দেখতে পারবেন।",teacherScope:"আপনি আপনার নির্ধারিত শ্রেণি এবং নিজের সূচি/বেতন দেখতে পারবেন।",username:"ইউজারনেম",remember:"এই ডিভাইসে আমাকে মনে রাখুন",forgot:"পাসওয়ার্ড ভুলে গেছেন? স্কুল অফিসে জানান।",feat1:"রোল-ভিত্তিক লগইন",feat2:"অভিভাবক পোর্টাল",feat3:"ফলাফল ও মার্কশিট",feat4:"ফি ও হিসাব",addStudent:"শিক্ষার্থী যোগ করুন",addTeacher:"শিক্ষক যোগ করুন",createExam:"পরীক্ষা তৈরি করুন",updateMarksheet:"মার্কশিট আপডেট করুন",createNotice:"নোটিশ তৈরি করুন",genReport:"রিপোর্ট তৈরি করুন",classesSubjects:"শ্রেণি / বিষয়",todayAttendance:"আজকের হাজিরা",staff:"জন সহায়ক কর্মী",academicYearLab:"শিক্ষাবর্ষ",presentLab:"উপস্থিত",lateLab:"দেরি",absentLab:"অনুপস্থিত",leaveLab:"ছুটি",heroWelcome:"আজ স্কুলে যা হচ্ছে তা এখানে দেখুন।",classesLab:"টি শ্রেণি" }
 };
 const ROLES = ["Super Admin","School Admin","Principal","Teacher","Student","Guardian","Accountant","Librarian","Receptionist"];
-const NAV: [string,string][] = [["dashboard","🏠"],["portal","🎒"],["students","🎓"],["teachers","👩‍🏫"],["classes","🏫"],["sections","🧩"],["subjects","📚"],["attendance","✅"],["examinations","📝"],["marksheet","🏅"],["routine","🗓️"],["teacherSchedule","⏰"],["fees","💰"],["accounting","🧾"],["payroll","💸"],["notices","📌"],["events","🎉"],["library","📖"],["transport","🚌"],["homework","✏️"],["idcards","🪪"],["reports","📊"],["notifications","🔔"],["users","👥"],["settings","⚙️"]];
+const NAV: [string,string][] = ["dashboard","portal","students","teachers","classes","sections","subjects","attendance","examinations","marksheet","routine","teacherSchedule","fees","accounting","payroll","notices","events","library","transport","homework","idcards","reports","notifications","users","settings"].map(m=>[m,m] as [string,string]);
 const ACCESS: any = {
   "Super Admin":"*","School Admin":"*","Principal":"*",
   "Teacher":["dashboard","portal","students","attendance","examinations","marksheet","routine","teacherSchedule","notices","events","homework","library","idcards","notifications"],
@@ -69,7 +69,7 @@ function Owl({size=120}:{size?:number}){return(<svg width={size} height={size} v
 <g style={{transformOrigin:"160px 122px",animation:"wave 1.8s ease-in-out infinite"}}><ellipse cx="163" cy="124" rx="14" ry="31" fill="#0f766e" transform="rotate(-36 163 124)"/></g>
 <ellipse cx="37" cy="126" rx="14" ry="31" fill="#0f766e" transform="rotate(28 37 126)"/>
 <path d="M76 184v8M86 184v8M114 184v8M124 184v8" stroke="#f97316" strokeWidth="6" strokeLinecap="round"/></svg>);}
-const ICON_PATHS:any={dashboard:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",portal:"M6 3h12v18l-6-4-6 4z",students:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",teachers:"M2 4h20v12H2zM12 16v4M8 20h8",classes:"M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5",sections:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",subjects:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z",attendance:"M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2",examinations:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",marksheet:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8",routine:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4",teacherSchedule:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",fees:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",accounting:"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6",payroll:"M3 7h18v10H3zM7 12h.01M17 12h.01M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",notices:"M12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zM18 16v-5a6 6 0 1 0-12 0v5l-2 3h16z",events:"M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",library:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM8 6h8",transport:"M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M4 16h16M4 16v3M20 16v3M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",homework:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",idcards:"M3 5h18v14H3zM8 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5.5 17c.6-1.6 4.4-1.6 5 0M14 9h5M14 13h5",reports:"M4 20V10M10 20V4M16 20v-8M22 20H2",notifications:"M18 16v-5a6 6 0 1 0-12 0v5l-2 3h16zM12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2z",users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9",settings:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",cap:"M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5",shield:"M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10zM9 11.5l2 2 4-4",heart:"M12 21C7 16.5 3 13 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 13 17 16.5 12 21z",wallet:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",login:"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3",logout:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",menu:"M4 6h16M4 12h16M4 18h16",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18",sun:"M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",plus:"M12 5v14M5 12h14",more:"M5 12h.01M12 12h.01M19 12h.01",calendar:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4M9 14l2 2 4-4"};
+const ICON_PATHS:any={dashboard:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",portal:"M6 3h12v18l-6-4-6 4z",students:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",teachers:"M2 4h20v12H2zM12 16v4M8 20h8",classes:"M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5",sections:"M12 3l9 5-9 5-9-5zM3 13l9 5 9-5",subjects:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z",attendance:"M9 6h11M9 12h11M9 18h11M4 5l1 1 2-2M4 11l1 1 2-2M4 17l1 1 2-2",examinations:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",marksheet:"M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14L7 22l5-3 5 3-1.5-8",routine:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4",teacherSchedule:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",fees:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",accounting:"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6",payroll:"M3 7h18v10H3zM7 12h.01M17 12h.01M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",notices:"M12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2zM18 16v-5a6 6 0 1 0-12 0v5l-2 3h16z",events:"M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z",library:"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM8 6h8",transport:"M4 16V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10M4 16h16M4 16v3M20 16v3M7 19a2 2 0 1 0 0-.01M17 19a2 2 0 1 0 0-.01",homework:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",idcards:"M3 5h18v14H3zM8 11a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM5.5 17c.6-1.6 4.4-1.6 5 0M14 9h5M14 13h5",reports:"M4 20V10M10 20V4M16 20v-8M22 20H2",notifications:"M18 16v-5a6 6 0 1 0-12 0v5l-2 3h16zM12 21a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2z",users:"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9",settings:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12a7 7 0 0 0-.1-1.2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-2-1.2L14 3h-4l-.5 2.6a7 7 0 0 0-2 1.2l-2.4-1-2 3.4 2 1.6A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 2 1.2L10 21h4l.5-2.6a7 7 0 0 0 2-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z",cap:"M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9v5",shield:"M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10zM9 11.5l2 2 4-4",heart:"M12 21C7 16.5 3 13 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 13 17 16.5 12 21z",wallet:"M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM16 12h5",login:"M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3",logout:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",eye:"M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",lock:"M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",search:"M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3",menu:"M4 6h16M4 12h16M4 18h16",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18",sun:"M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4",moon:"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",plus:"M12 5v14M5 12h14",more:"M5 12h.01M12 12h.01M19 12h.01",check:"M4 12.5l5 5L20 6.5",x:"M5 5l14 14M19 5L5 19",trash:"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",download:"M12 3v12M6 10l6 6 6-6M4 21h16",upload:"M12 15V3M6 8l6-6 6 6M4 21h16",printer:"M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z",camera:"M4 8h3l2-3h6l2 3h3v11H4zM12 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z",sparkles:"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.9 2.6L22.5 18.5l-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9z",trophy:"M8 21h8M12 17v4M7 4h10v6a5 5 0 0 1-10 0zM7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1",pin:"M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",xCircle:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9 9l6 6M15 9l-6 6",checkCircle:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.5 12.5l2.5 2.5 5-6",receipt:"M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6",palette:"M12 21a9 9 0 1 1 9-9c0 2-1.5 3-3.5 3H15a2.5 2.5 0 0 0-2 4c.3.6-.5 2-1 2zM7.5 10h.01M12 7.5h.01M16.5 10h.01",database:"M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3zM3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3",arrowLeft:"M19 12H5M11 6l-6 6 6 6",party:"M5 21l3.5-10.5L19 21zM5 21h14M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1",megaphone:"M3 11v3l4 1 2 6h2l-1.8-6.2L21 18V5L7 10H3z",calendar:"M5 4h14v17H5zM5 9h14M9 2v4M15 2v4M9 14l2 2 4-4"};
 function Icon({name,size=22}:{name:string,size?:number}){return(<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={ICON_PATHS[name]||ICON_PATHS.dashboard}/></svg>);}
 function StarMascot({size=54}:{size?:number}){return(<svg width={size} height={size} viewBox="0 0 100 100" className="bouncy" aria-hidden><path d="M50 4l13 30 32 3-24 21 7 32-28-17-28 17 7-32L5 37l32-3z" fill="#fbbf24" stroke="#f59e0b" strokeWidth="3" strokeLinejoin="round"/><circle cx="41" cy="46" r="4" fill="#78350f"/><circle cx="59" cy="46" r="4" fill="#78350f"/><path d="M41 58q9 8 18 0" stroke="#78350f" strokeWidth="4" fill="none" strokeLinecap="round"/><circle cx="33" cy="55" r="5" fill="#fda4af"/><circle cx="67" cy="55" r="5" fill="#fda4af"/></svg>);}
 function Balloon({color="#8b7cf6",size=54,style}:any){return(<svg width={size} height={size*1.5} viewBox="0 0 60 90" style={style} className="floaty" aria-hidden><ellipse cx="30" cy="28" rx="24" ry="27" fill={color}/><circle cx="22" cy="26" r="3" fill="#1e1b4b"/><circle cx="38" cy="26" r="3" fill="#1e1b4b"/><path d="M23 36q7 6 14 0" stroke="#1e1b4b" strokeWidth="3" fill="none" strokeLinecap="round"/><circle cx="16" cy="34" r="4" fill="#fda4af" opacity=".8"/><circle cx="44" cy="34" r="4" fill="#fda4af" opacity=".8"/><polygon points="30,58 25,52 35,52" fill={color}/><path d="M30 58q-6 8 0 14t0 16" stroke="#94a3b8" strokeWidth="2" fill="none"/></svg>);}
@@ -77,10 +77,10 @@ function SunBalloon(){return(<div style={{position:"relative",height:110}} aria-
 <svg width="86" height="86" viewBox="0 0 100 100" style={{position:"absolute",left:0,top:0,animation:"spinSlow 26s linear infinite"}}><g stroke="#f59e0b" strokeWidth="6" strokeLinecap="round">{[0,45,90,135,180,225,270,315].map(a=><line key={a} x1="50" y1="4" x2="50" y2="16" transform={`rotate(${a} 50 50)`}/>)}</g></svg>
 <svg width="86" height="86" viewBox="0 0 100 100" style={{position:"absolute",left:0,top:0}}><circle cx="50" cy="50" r="27" fill="#fcd34d"/><circle cx="41" cy="47" r="4" fill="#92400e"/><circle cx="59" cy="47" r="4" fill="#92400e"/><path d="M39 59 Q50 69 61 59" stroke="#92400e" strokeWidth="4" fill="none" strokeLinecap="round"/><circle cx="34" cy="56" r="5" fill="#fda4af"/><circle cx="66" cy="56" r="5" fill="#fda4af"/></svg>
 <svg width="150" height="70" viewBox="0 0 150 70" style={{position:"absolute",left:74,top:22}}><path d="M8 62 A67 67 0 0 1 142 62" stroke="#fb7185" strokeWidth="10" fill="none"/><path d="M24 62 A51 51 0 0 1 126 62" stroke="#f59e0b" strokeWidth="10" fill="none"/><path d="M40 62 A35 35 0 0 1 110 62" stroke="#14b8a6" strokeWidth="10" fill="none"/><ellipse cx="14" cy="62" rx="20" ry="11" fill="#fff"/><ellipse cx="136" cy="62" rx="20" ry="11" fill="#fff"/></svg>
-<div className="bouncy" style={{position:"absolute",right:8,top:2,fontSize:44}}>🎈</div>
-<div style={{position:"absolute",right:66,top:34,fontSize:24,animation:"drift 3s ease-in-out infinite alternate"}}>🕊️</div>
+<Balloon color="#fb7185" size={40} style={{position:"absolute",right:8,top:0}}/>
+<svg width="34" height="24" viewBox="0 0 34 24" style={{position:"absolute",right:66,top:34,animation:"drift 3s ease-in-out infinite alternate"}} aria-hidden><path d="M2 14q8-9 15-2 6-8 15-6-6 2-8 7 5 0 8 3-8 3-14 0-7 4-16-2z" fill="#38bdf8"/></svg>
 </div>);}
-function BusStrip(){return(<div aria-hidden style={{overflow:"hidden",height:44,position:"relative"}}><div style={{position:"absolute",fontSize:36,animation:"drive 16s linear infinite"}}>🚌</div><div style={{position:"absolute",bottom:2,left:0,right:0,borderTop:"3px dashed rgba(13,148,136,.4)"}}/></div>);}
+function BusStrip(){return(<div aria-hidden style={{overflow:"hidden",height:44,position:"relative"}}><svg width="58" height="36" viewBox="0 0 58 36" style={{position:"absolute",animation:"drive 16s linear infinite"}} aria-hidden><rect x="3" y="4" width="52" height="22" rx="6" fill="#f59e0b"/><rect x="8" y="9" width="10" height="8" rx="2" fill="#e0f2fe"/><rect x="21" y="9" width="10" height="8" rx="2" fill="#e0f2fe"/><rect x="34" y="9" width="10" height="8" rx="2" fill="#e0f2fe"/><rect x="3" y="20" width="52" height="4" fill="#0d9488"/><circle cx="15" cy="29" r="5" fill="#123332"/><circle cx="43" cy="29" r="5" fill="#123332"/><circle cx="15" cy="29" r="2" fill="#e2e8f0"/><circle cx="43" cy="29" r="2" fill="#e2e8f0"/></svg><div style={{position:"absolute",bottom:2,left:0,right:0,borderTop:"3px dashed rgba(13,148,136,.4)"}}/></div>);}
 function QRPattern({seedStr}:{seedStr:string}){const cells=[];let h=0;for(const c of seedStr)h=(h*31+c.charCodeAt(0))>>>0;for(let i=0;i<81;i++){h=(h*1103515245+12345)>>>0;cells.push((h>>16)%2===0);}return(<svg width="72" height="72" viewBox="0 0 90 90" style={{background:"#fff",borderRadius:8,padding:2}}>{cells.map((on,i)=>on?<rect key={i} x={(i%9)*10} y={Math.floor(i/9)*10} width="9" height="9" fill="#123332"/>:null)}</svg>);}
 function BarChart({title,data,color="#14b8a6"}:{title:string,data:[string,number][],color?:string}){const max=Math.max(1,...data.map(d=>d[1]));return(<div className="glass card"><h3>{title}</h3><div style={{display:"flex",gap:10,alignItems:"flex-end",height:150}}>{data.map(([lab,v],i)=>(<div key={i} style={{flex:1,textAlign:"center"}}><div className="small" style={{fontWeight:800}}>{v}</div><div title={lab+": "+v} style={{height:Math.max(6,v/max*105),borderRadius:"10px 10px 4px 4px",background:`linear-gradient(180deg,${color},#0d9488)`,transition:"height .6s"}}/><div className="small muted" style={{marginTop:5,overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}}>{lab}</div></div>))}</div></div>);}
 function Donut({title,parts}:{title:string,parts:[string,number,string][]}){const total=Math.max(1,parts.reduce((a,p)=>a+p[1],0));let acc=0;const R=52,C=2*Math.PI*R;return(<div className="glass card"><h3>{title}</h3><div className="flex"><svg width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r={R} fill="none" stroke="rgba(20,184,166,.15)" strokeWidth="20"/>{parts.map(([lab,v,col],i)=>{const frac=v/total;const el=<circle key={i} cx="70" cy="70" r={R} fill="none" stroke={col} strokeWidth="20" strokeDasharray={`${frac*C} ${C}`} strokeDashoffset={-acc*C} transform="rotate(-90 70 70)"/>;acc+=frac;return el;})}<text x="70" y="76" textAnchor="middle" fontSize="22" fontWeight="900" fill="currentColor">{total}</text></svg><div>{parts.map(([lab,v,col],i)=><div key={i} className="small" style={{marginBottom:6}}><span style={{display:"inline-block",width:12,height:12,borderRadius:4,background:col,marginRight:7}}/><b>{lab}</b> · {v}</div>)}</div></div></div>);}
@@ -183,7 +183,7 @@ export default function App(){
       const nd={...d,[coll]:coll==="users"?users:rows};
       if(coll==="users"&&rec.role==="Super Admin"&&!rec.isDemo&&user&&user.isDemo){ setTimeout(()=>{setUser(null);localStorage.removeItem("sms_session");},50); }
       return nd;});
-    showToast(lang==="bn"?"সংরক্ষণ হয়েছে ✓":"Saved successfully ✓"); return true;
+    showToast(lang==="bn"?"সংরক্ষণ হয়েছে":"Saved successfully"); return true;
   }
   function deleteRecord(coll:string,id:string){ if(!confirm(lang==="bn"?"মুছে ফেলবেন?":"Delete this record?"))return;
     setDb((d:any)=>({...d,[coll]:(d[coll]||[]).filter((r:any)=>r.id!==id)})); showToast(lang==="bn"?"মুছে ফেলা হয়েছে":"Deleted"); }
@@ -199,7 +199,7 @@ export default function App(){
   if(!user) return <Landing db={db} setDb={setDb} setUser={(u:any,remember=true)=>{setUser(u);(remember?localStorage:sessionStorage).setItem("sms_session",u.id);}} lang={lang} setLang={setLang} dark={dark} setDark={setDark} t={t} showToast={showToast} toast={toast}/>;
 
   const navItems=NAV.filter(([m])=>allowed(m));
-  const searchResults=query.trim()? [...visible("students").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"🎓 "+s.name+" · "+s.className,mod:"students"})),...visible("teachers").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"👩‍🏫 "+s.name+" · "+s.subject,mod:"teachers"})),...visible("notices").filter((s:any)=>s.title.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:"📌 "+s.title,mod:"notices"}))].slice(0,8):[];
+  const searchResults=query.trim()? [...visible("students").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.name+" · "+s.className,mod:"students"})),...visible("teachers").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.name+" · "+s.subject,mod:"teachers"})),...visible("notices").filter((s:any)=>s.title.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.title,mod:"notices"}))].slice(0,8):[];
   const ctx={db,setDb,user,lang,t,num,visible,canWrite,saveRecord,deleteRecord,exportCsv,doPrint,showToast,setModal,setMod,linkedStudent,linkedTeacher,allowed};
 
   const initials=user.name.split(" ").filter(Boolean).slice(0,2).map((w:string)=>w[0]).join("").toUpperCase();
@@ -238,9 +238,9 @@ export default function App(){
           </div>
         </div>
         <div className="pagetitle"><h1>{t(mod)}</h1><span className="pill">{user.role}</span></div>
-        {(user.role==="Guardian")&&<div className="glass card scopebanner">🛡️ {t("childOnly")} {linkedStudent&&<b>({linkedStudent.name} · {linkedStudent.id} · {linkedStudent.className}-{linkedStudent.section})</b>}</div>}
-        {(user.role==="Student")&&<div className="glass card scopebanner">🛡️ {t("ownOnly")}</div>}
-        {(user.role==="Teacher")&&<div className="glass card scopebanner">🛡️ {t("teacherScope")} {linkedTeacher&&<b>({linkedTeacher.assignedClass})</b>}</div>}
+        {(user.role==="Guardian")&&<div className="glass card scopebanner"><span className="hicon"><Icon name="shield" size={16}/></span> {t("childOnly")} {linkedStudent&&<b>({linkedStudent.name} · {linkedStudent.id} · {linkedStudent.className}-{linkedStudent.section})</b>}</div>}
+        {(user.role==="Student")&&<div className="glass card scopebanner"><span className="hicon"><Icon name="shield" size={16}/></span> {t("ownOnly")}</div>}
+        {(user.role==="Teacher")&&<div className="glass card scopebanner"><span className="hicon"><Icon name="shield" size={16}/></span> {t("teacherScope")} {linkedTeacher&&<b>({linkedTeacher.assignedClass})</b>}</div>}
         <Page mod={mod} ctx={ctx}/>
         <BusStrip/>
       </main>
@@ -295,7 +295,7 @@ function Landing({db,setDb,setUser,lang,setLang,dark,setDark,t,showToast,toast}:
       </section>
       <section className="glass card logincard">
         {mode==="login"?<>
-          <div className="loginhead"><span className="loginic"><Icon name="login" size={24}/></span><h2>{t("welcome")} 👋</h2></div>
+          <div className="loginhead"><span className="loginic"><Icon name="login" size={24}/></span><h2>{t("welcome")}</h2></div>
           <form onSubmit={login}>
             <label>{t("username")} *</label>
             <input value={email} onChange={e=>setEmail(e.target.value)} placeholder={lang==="bn"?"যেমন: parent@demo":"e.g. parent@demo"} required/>
@@ -306,7 +306,7 @@ function Landing({db,setDb,setUser,lang,setLang,dark,setDark,t,showToast,toast}:
             <button className="btn loginbtn"><Icon name="login" size={20}/> {lang==="bn"?"লগইন করুন":t("login")}</button>
           </form>
           {demoUsers.length>0&&<div className="demologin">
-            <label htmlFor="demo-role">✨ {t("demoLogins")} ({t("password")}: demo{num(1234)})</label>
+            <label htmlFor="demo-role" className="demolabel"><Icon name="sparkles" size={15}/> {t("demoLogins")} ({t("password")}: demo{num(1234)})</label>
             <div className="demologinrow">
               <select id="demo-role" aria-label={t("selectDemoRole")} value={demoEmail||demoUsers[0].email} onChange={e=>setDemoEmail(e.target.value)}>
                 {demoUsers.map((u:any)=>(<option key={u.id} value={u.email}>{lang==="bn"?(roleBn[u.role]||u.role):u.role} — {u.email}</option>))}
@@ -326,7 +326,7 @@ function Landing({db,setDb,setUser,lang,setLang,dark,setDark,t,showToast,toast}:
             <label style={{marginTop:14}}>{t("password")} *</label><input type="password" value={form.password} onChange={e=>setForm({...form,password:e.target.value})} required/>
             <button className="btn loginbtn" style={{marginTop:18}}>{t("createAccount")}</button>
           </form>
-          <button className="createlink" onClick={()=>setMode("login")}>← {t("backToLogin")}</button>
+          <button className="createlink" onClick={()=>setMode("login")}><Icon name="arrowLeft" size={15}/> {t("backToLogin")}</button>
         </>}
       </section>
     </div>
@@ -350,17 +350,17 @@ function RecordModal({modal,close,ctx}:any){
     if(saveRecord(modal.coll,rec))close();
   }
   return(<div className="modalwrap" onClick={close}><div className="glass modal" onClick={e=>e.stopPropagation()}>
-    <div className="flex between"><h2>{modal.title}</h2><button className="btn ghost sm" onClick={close}>✕</button></div>
+    <div className="flex between"><h2>{modal.title}</h2><button className="btn ghost sm icononly" aria-label="Close" onClick={close}><Icon name="x" size={15}/></button></div>
     <form onSubmit={submit}><div className="formgrid">
       {modal.fields.map((f:any)=>(<div key={f.k} style={f.type==="textarea"?{gridColumn:"1/-1"}:{}}>
         <label>{f.label}</label>
         {f.type==="select"?<select value={form[f.k]??""} onChange={e=>set(f.k,e.target.value)}><option value="">—</option>{f.options.map((o:string)=><option key={o} value={o}>{o}</option>)}</select>
         :f.type==="textarea"?<textarea rows={3} value={form[f.k]??""} onChange={e=>set(f.k,e.target.value)}/>
-        :f.type==="image"?<div className="flex">{form[f.k]?<img src={form[f.k]} alt="" style={{width:56,height:56,borderRadius:14,objectFit:"cover"}}/>:<span className="avatar">📷</span>}<input type="file" accept="image/*" onChange={e=>e.target.files&&onImage(f.k,e.target.files[0])}/></div>
+        :f.type==="image"?<div className="flex">{form[f.k]?<img src={form[f.k]} alt="" style={{width:56,height:56,borderRadius:14,objectFit:"cover"}}/>:<span className="avatar"><Icon name="camera" size={18}/></span>}<input type="file" accept="image/*" onChange={e=>e.target.files&&onImage(f.k,e.target.files[0])}/></div>
         :<input type={f.type} value={form[f.k]??""} onChange={e=>set(f.k,e.target.value)} required={f.k==="name"||f.k==="title"||f.k==="email"}/>}
       </div>))}
     </div>
-    <div className="flex" style={{marginTop:20,justifyContent:"flex-end"}}><button type="button" className="btn ghost" onClick={close}>{t("cancel")}</button><button className="btn">{t("save")} ✓</button></div>
+    <div className="flex" style={{marginTop:20,justifyContent:"flex-end"}}><button type="button" className="btn ghost" onClick={close}>{t("cancel")}</button><button className="btn"><Icon name="check" size={15}/> {t("save")}</button></div>
     </form>
   </div></div>);
 }
@@ -387,10 +387,10 @@ function Dashboard({ctx}:any){
   const pending=fees.reduce((a:number,f:any)=>a+Math.max(0,Number(f.amount||0)-Number(f.discount||0)-Number(f.paidAmount||0)),0);
   const expenses=visible("expenses").reduce((a:number,e:any)=>a+Number(e.amount||0),0);
   const kpis:any[]=[
-    ["🎓",t("totalStudents"),students.length,"#14b8a6","students"],["👩‍🏫",t("totalTeachers"),teachers.length,"#fb7185","teachers"],
-    ["🏫",t("totalClasses"),visible("classes").length||db.classes.length,"#f59e0b","classes"],["📚",t("totalSubjects"),db.subjects.length,"#38bdf8","subjects"],
-    ["✅",t("presentToday"),att.filter((a:any)=>a.status==="Present"||a.status==="Late").length,"#22c55e","attendance"],["❌",t("absentToday"),att.filter((a:any)=>a.status==="Absent").length,"#f43f5e","attendance"],
-    ["💰",t("income"),money(income),"#0d9488","fees"],["🧾",t("expenses"),money(expenses),"#a78bfa","accounting"],["⏳",t("pendingFees"),money(pending),"#fb923c","fees"]];
+    ["students",t("totalStudents"),students.length,"#14b8a6","students"],["teachers",t("totalTeachers"),teachers.length,"#fb7185","teachers"],
+    ["classes",t("totalClasses"),visible("classes").length||db.classes.length,"#f59e0b","classes"],["subjects",t("totalSubjects"),db.subjects.length,"#38bdf8","subjects"],
+    ["checkCircle",t("presentToday"),att.filter((a:any)=>a.status==="Present"||a.status==="Late").length,"#22c55e","attendance"],["xCircle",t("absentToday"),att.filter((a:any)=>a.status==="Absent").length,"#f43f5e","attendance"],
+    ["wallet",t("income"),money(income),"#0d9488","fees"],["receipt",t("expenses"),money(expenses),"#a78bfa","accounting"],["clock",t("pendingFees"),money(pending),"#fb923c","fees"]];
   const byClass:[string,number][]=db.classes.map((c:any)=>[c.name.replace("Class ","C"),students.filter((s:any)=>s.className===c.name).length]);
   const months=["Jul","Aug","Sep","Oct","Nov","Dec"];
   const attPct=att.length?Math.round(att.filter((a:any)=>a.status==="Present"||a.status==="Late").length/att.length*100):0;
@@ -419,7 +419,7 @@ function Dashboard({ctx}:any){
     </div>
     <div className="grid kpis" style={{marginBottom:18}}>{kpis.slice(4).map(([ic,lab,val,col,m],i)=>(
       <div key={i} className="glass kpi" style={{animationDelay:(i*.06)+"s",cursor:"pointer"}} onClick={()=>ctx.allowed(m)&&setMod(m)}>
-        <div className="bubble" style={{background:col}}/><div style={{fontSize:28}} className="bouncy">{ic}</div>
+        <div className="bubble" style={{background:col}}/><div className="kpiic2" style={{background:col}}><Icon name={ic} size={19}/></div>
         <div className="num">{typeof val==="number"?num(val):val}</div><div className="lab">{lab}</div></div>))}
     </div>
     <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",marginBottom:18}}>
@@ -429,10 +429,10 @@ function Dashboard({ctx}:any){
       <Donut title={lang==="bn"?"আজকের হাজিরা":"Today's Attendance"} parts={[["Present",att.filter((a:any)=>a.status==="Present").length,"#22c55e"],["Late",att.filter((a:any)=>a.status==="Late").length,"#f59e0b"],["Absent",att.filter((a:any)=>a.status==="Absent").length,"#f43f5e"],["Leave",att.filter((a:any)=>a.status==="Leave").length,"#38bdf8"]]}/>
     </div>
     <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))"}}>
-      <div className="glass card"><h3>📝 {t("upcomingExams")}</h3>{visible("exams").filter((e:any)=>e.status!=="Published").slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.name}</span><b>{e.startDate}</b></div>)||<p className="muted">{t("noData")}</p>}</div>
-      <div className="glass card"><h3>🎉 {t("upcomingEvents")}</h3>{db.events.slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.title}</span><b>{e.date}</b></div>)}</div>
-      <div className="glass card"><h3>🎓 {t("recentAdmissions")}</h3>{students.slice(0,4).map((s:any)=><div key={s.id} className="demoacc"><span>{s.name}</span><b>{s.className}-{s.section}</b></div>)}</div>
-      <div className="glass card"><h3>🔔 {t("recentActivity")}</h3>{db.notifications.slice(0,4).map((n:any)=><div key={n.id} className="demoacc"><span>{n.title}</span><b>{n.date}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="examinations" size={17}/></span> {t("upcomingExams")}</h3>{visible("exams").filter((e:any)=>e.status!=="Published").slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.name}</span><b>{e.startDate}</b></div>)||<p className="muted">{t("noData")}</p>}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="party" size={17}/></span> {t("upcomingEvents")}</h3>{db.events.slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.title}</span><b>{e.date}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="cap" size={17}/></span> {t("recentAdmissions")}</h3>{students.slice(0,4).map((s:any)=><div key={s.id} className="demoacc"><span>{s.name}</span><b>{s.className}-{s.section}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="notifications" size={17}/></span> {t("recentActivity")}</h3>{db.notifications.slice(0,4).map((n:any)=><div key={n.id} className="demoacc"><span>{n.title}</span><b>{n.date}</b></div>)}</div>
     </div>
   </div>);
 }
@@ -451,7 +451,7 @@ function GenericModule({mod,ctx}:any){
     setModal({coll:cfg.coll,record:rec,fields:cfg.fields,title:t("add")+" · "+t(mod)}); }
   function importCsv(file:File){ const r=new FileReader(); r.onload=()=>{ const lines=String(r.result).trim().split(/\r?\n/); const head=lines[0].split(",").map(h=>h.trim());
     const news=lines.slice(1).filter(Boolean).map((line,i)=>{const vals=line.split(",");const o:any={id:uid(PREFIX[cfg.coll]),isDemo:false};head.forEach((h,j)=>o[h]=vals[j]?vals[j].trim():"");return o;});
-    ctx.setDb((d:any)=>({...d,[cfg.coll]:[...news,...(d[cfg.coll]||[])]})); showToast(news.length+" imported ✓"); }; r.readAsText(file); }
+    ctx.setDb((d:any)=>({...d,[cfg.coll]:[...news,...(d[cfg.coll]||[])]})); showToast(news.length+" imported"); }; r.readAsText(file); }
   const S=db.settings;
   function receipt(f:any){doPrint(<div><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><p>{S.address} · {S.phone}</p><h2>Fee Receipt · {f.id}</h2></div>
     <table><tbody>{[["Student",f.studentName+" ("+f.studentId+")"],["Class",f.className],["Fee Type",f.type],["Month",f.month],["Amount",money(f.amount)],["Discount",money(f.discount)],["Paid",money(f.paidAmount)],["Due",money(Math.max(0,f.amount-f.discount-f.paidAmount))],["Status",f.status],["Date",f.date||today()]].map(([k,v],i)=><tr key={i}><th style={{textAlign:"left"}}>{k}</th><td>{v}</td></tr>)}</tbody></table>
@@ -461,23 +461,23 @@ function GenericModule({mod,ctx}:any){
     <p style={{marginTop:48}}>___________________<br/>Principal Signature</p></div>);}
   return(<div className="glass card modulecard">
     <div className="modulehead"><span className="moduleic"><Icon name={mod} size={24}/></span><div><h2>{t(mod)}</h2><div className="small muted">{rows.length} {lang==="bn"?"টি রেকর্ড":"records"}</div></div></div>
-    <div className="toolbar"><div className="grow"><input placeholder={"🔎 "+(lang==="bn"?"খুঁজুন…":"Search…")} value={q} onChange={e=>setQ(e.target.value)}/></div>
+    <div className="toolbar"><div className="grow"><input placeholder={(lang==="bn"?"খুঁজুন…":"Search…")} value={q} onChange={e=>setQ(e.target.value)}/></div>
       {mod==="routine"&&<select style={{width:170}} value={filter} onChange={e=>setFilter(e.target.value)}><option value="">All Classes</option>{["Class 6","Class 7","Class 8","Class 9","Class 10"].map(c=><option key={c}>{c}</option>)}</select>}
-      <button className="btn ghost sm" onClick={()=>exportCsv(cfg.coll,rows)}>⬇ {t("exportCsv")}</button>
-      {writable&&<label className="btn ghost sm" style={{margin:0}}>⬆ Import CSV<input type="file" accept=".csv" hidden onChange={e=>e.target.files&&importCsv(e.target.files[0])}/></label>}
+      <button className="btn ghost sm" onClick={()=>exportCsv(cfg.coll,rows)}><Icon name="download" size={14}/> {t("exportCsv")}</button>
+      {writable&&<label className="btn ghost sm" style={{margin:0}}><Icon name="upload" size={14}/> Import CSV<input type="file" accept=".csv" hidden onChange={e=>e.target.files&&importCsv(e.target.files[0])}/></label>}
       {writable&&<button className="btn sm" onClick={add}>＋ {t("add")}</button>}
     </div>
-    {mod==="users"&&<p className="small muted">🛡️ {lang==="bn"?"অভিভাবক/শিক্ষার্থী অ্যাকাউন্টে Linked Student ID দিন — তারা শুধু ওই শিক্ষার্থীর তথ্য দেখবে। শিক্ষকের ক্ষেত্রে Linked Teacher ID দিন। আসল Super Admin তৈরি করলে ডেমো অ্যাকাউন্ট মুছে যাবে।":"Set Linked Student ID for Guardian/Student accounts — they will see only that student. Set Linked Teacher ID for teachers. Creating a real Super Admin removes demo accounts."}</p>}
+    {mod==="users"&&<p className="small muted"><span className="hicon"><Icon name="shield" size={14}/></span> {lang==="bn"?"অভিভাবক/শিক্ষার্থী অ্যাকাউন্টে Linked Student ID দিন — তারা শুধু ওই শিক্ষার্থীর তথ্য দেখবে। শিক্ষকের ক্ষেত্রে Linked Teacher ID দিন। আসল Super Admin তৈরি করলে ডেমো অ্যাকাউন্ট মুছে যাবে।":"Set Linked Student ID for Guardian/Student accounts — they will see only that student. Set Linked Teacher ID for teachers. Creating a real Super Admin removes demo accounts."}</p>}
     <div className="tablewrap"><table><thead><tr>{cfg.cols.map((c:string)=><th key={c}>{c}</th>)}<th>{t("actions")}</th></tr></thead>
     <tbody>{rows.map((r:any)=>(<tr key={r.id}>{cfg.cols.map((c:string)=>(<td key={c}>{c==="status"?<span className={"pill "+(r[c]==="Due"||r[c]==="Absent"?"coral":r[c]==="Pending"||r[c]==="Partial"?"gold":"")}>{r[c]}</span>:c==="name"||c==="title"?<span className="flex">{r.photo?<img src={r.photo} style={{width:38,height:38,borderRadius:"50%",objectFit:"cover"}}/>:<span className="avatar" style={{width:38,height:38,fontSize:14}}>{String(r[c]||"?").slice(0,1)}</span>}<b>{r[c]}</b>{r.isDemo&&<span className="pill gold">demo</span>}</span>:typeof r[c]==="number"&&["salary","amount","basic","net","fee"].includes(c)?money(r[c]):String(r[c]??"—")}</td>))}
       <td><div className="flex wrap">
-        {mod==="fees"&&<><button className="btn ghost sm" onClick={()=>receipt(r)}>🧾 {t("receipt")}</button>{writable&&r.status!=="Paid"&&<button className="btn sm" onClick={()=>saveRecord("fees",{...r,paidAmount:Number(r.amount)-Number(r.discount||0),status:"Paid",date:today()})}>{t("collect")}</button>}</>}
-        {mod==="payroll"&&<><button className="btn ghost sm" onClick={()=>slip(r)}>🧾 {t("slip")}</button>{writable&&r.status!=="Paid"&&<button className="btn sm" onClick={()=>saveRecord("payroll",{...r,status:"Paid",date:today()})}>{t("pay")}</button>}</>}
-        {writable&&<><button className="btn ghost sm" onClick={()=>setModal({coll:cfg.coll,record:r,fields:cfg.fields,title:t("edit")+" · "+t(mod)})}>✏️ {t("edit")}</button>
-        <button className="btn coral sm" onClick={()=>deleteRecord(cfg.coll,r.id)}>🗑 {t("del")}</button></>}
-        {!writable&&mod!=="fees"&&mod!=="payroll"&&<span className="muted small">👁 view</span>}
+        {mod==="fees"&&<><button className="btn ghost sm" onClick={()=>receipt(r)}><Icon name="receipt" size={14}/> {t("receipt")}</button>{writable&&r.status!=="Paid"&&<button className="btn sm" onClick={()=>saveRecord("fees",{...r,paidAmount:Number(r.amount)-Number(r.discount||0),status:"Paid",date:today()})}>{t("collect")}</button>}</>}
+        {mod==="payroll"&&<><button className="btn ghost sm" onClick={()=>slip(r)}><Icon name="receipt" size={14}/> {t("slip")}</button>{writable&&r.status!=="Paid"&&<button className="btn sm" onClick={()=>saveRecord("payroll",{...r,status:"Paid",date:today()})}>{t("pay")}</button>}</>}
+        {writable&&<><button className="btn ghost sm" onClick={()=>setModal({coll:cfg.coll,record:r,fields:cfg.fields,title:t("edit")+" · "+t(mod)})}><Icon name="homework" size={14}/> {t("edit")}</button>
+        <button className="btn coral sm" onClick={()=>deleteRecord(cfg.coll,r.id)}><Icon name="trash" size={14}/> {t("del")}</button></>}
+        {!writable&&mod!=="fees"&&mod!=="payroll"&&<span className="muted small viewonly"><Icon name="eye" size={14}/> view</span>}
       </div></td></tr>))}
-      {rows.length===0&&<tr><td colSpan={cfg.cols.length+1} className="muted" style={{textAlign:"center",padding:28}}>🦉 {t("noData")}</td></tr>}
+      {rows.length===0&&<tr><td colSpan={cfg.cols.length+1} className="muted" style={{textAlign:"center",padding:28}}><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</td></tr>}
     </tbody></table></div>
     <div className="small muted" style={{marginTop:10}}>{rows.length} records · {user.role}</div>
   </div>);
@@ -493,19 +493,19 @@ function Attendance({ctx}:any){
   function save(){ setDb((d:any)=>{let rows=[...d.attendance];
     students.forEach((s:any)=>{const rec={id:"ATT-"+date+"-"+s.id,isDemo:false,date,studentId:s.id,studentName:s.name,className:s.className,section:s.section,status:existing(s.id)};
       const i=rows.findIndex((r:any)=>r.id===rec.id); if(i>=0)rows[i]=rec; else rows.unshift(rec);});
-    return {...d,attendance:rows};}); showToast(lang==="bn"?"হাজিরা সংরক্ষণ হয়েছে ✓":"Attendance saved ✓"); }
+    return {...d,attendance:rows};}); showToast(lang==="bn"?"হাজিরা সংরক্ষণ হয়েছে":"Attendance saved"); }
   const hist=visible("attendance");
   const pct=hist.length?Math.round(hist.filter((a:any)=>a.status==="Present"||a.status==="Late").length/hist.length*100):0;
   return(<div className="glass card">
     <div className="toolbar"><input type="date" style={{width:190}} value={date} onChange={e=>setDate(e.target.value)}/>
       <select style={{width:180}} value={cls} onChange={e=>setCls(e.target.value)}><option value="">All Classes</option>{["Class 6","Class 7","Class 8","Class 9","Class 10"].map(c=><option key={c}>{c}</option>)}</select>
       <span className="pill">{lang==="bn"?"উপস্থিতির হার":"Attendance"}: {pct}%</span>
-      <button className="btn ghost sm" onClick={()=>exportCsv("attendance",hist)}>⬇ CSV</button>
-      {!readOnly&&<button className="btn sm" onClick={save}>✓ {t("saveAttendance")}</button>}</div>
+      <button className="btn ghost sm" onClick={()=>exportCsv("attendance",hist)}><Icon name="download" size={14}/> CSV</button>
+      {!readOnly&&<button className="btn sm" onClick={save}><Icon name="check" size={14}/> {t("saveAttendance")}</button>}</div>
     <div className="tablewrap"><table><thead><tr><th>ID</th><th>{t("students")}</th><th>Class</th><th>Roll</th><th>{t("status")}</th></tr></thead>
     <tbody>{students.map((s:any)=>(<tr key={s.id}><td>{s.id}</td><td><b>{s.name}</b></td><td>{s.className}-{s.section}</td><td>{s.roll}</td>
-      <td><div className="flex wrap">{["Present","Absent","Late","Leave"].map(st=>(<button key={st} disabled={readOnly} className={"btn sm "+(existing(s.id)===st?(st==="Absent"?"coral":st==="Late"||st==="Leave"?"gold":""):"ghost")} onClick={()=>setMarks({...marks,[s.id]:st})}>{st==="Present"?"✅":st==="Absent"?"❌":st==="Late"?"⏰":"📄"} {st}</button>))}</div></td></tr>))}
-    {students.length===0&&<tr><td colSpan={5} className="muted" style={{textAlign:"center",padding:24}}>🦉 {t("noData")}</td></tr>}</tbody></table></div>
+      <td><div className="flex wrap">{["Present","Absent","Late","Leave"].map(st=>(<button key={st} disabled={readOnly} className={"btn sm "+(existing(s.id)===st?(st==="Absent"?"coral":st==="Late"||st==="Leave"?"gold":""):"ghost")} onClick={()=>setMarks({...marks,[s.id]:st})}><Icon name={st==="Present"?"checkCircle":st==="Absent"?"xCircle":st==="Late"?"clock":"receipt"} size={13}/> {st}</button>))}</div></td></tr>))}
+    {students.length===0&&<tr><td colSpan={5} className="muted" style={{textAlign:"center",padding:24}}><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</td></tr>}</tbody></table></div>
   </div>);
 }
 
@@ -535,21 +535,21 @@ function MarksEntry({ctx}:any){
     students.forEach((s:any)=>{const total=Math.max(0,Math.min(100,Number(val(s.id)||0)));
       const rec={id:"MRK-"+exam.id+"-"+s.id+"-"+subject,isDemo:false,examId:exam.id,studentId:s.id,subject,theory:Math.round(total*.7),mcq:total-Math.round(total*.7),practical:0,total};
       const i=rows.findIndex((r:any)=>r.id===rec.id||(r.examId===exam.id&&r.studentId===s.id&&r.subject===subject)); if(i>=0)rows[i]={...rows[i],...rec}; else rows.unshift(rec);});
-    return {...d,marks:rows};}); showToast(lang==="bn"?"নম্বর সংরক্ষণ হয়েছে ✓ GPA অটোমেটিক হিসাব হবে":"Marks saved ✓ GPA calculates automatically"); }
+    return {...d,marks:rows};}); showToast(lang==="bn"?"নম্বর সংরক্ষণ হয়েছে — GPA অটোমেটিক হিসাব হবে":"Marks saved — GPA calculates automatically"); }
   const merit=exam?meritList(db,exam.id,students):[];
   return(<div className="glass card" style={{marginTop:18}}>
-    <h2>✏️ {lang==="bn"?"নম্বর এন্ট্রি ও মেধা তালিকা":"Marks Entry & Merit List"}</h2>
+    <h2><span className="hicon"><Icon name="homework" size={17}/></span> {lang==="bn"?"নম্বর এন্ট্রি ও মেধা তালিকা":"Marks Entry & Merit List"}</h2>
     <div className="toolbar">
       <select style={{width:280}} value={exam?exam.id:""} onChange={e=>setExamId(e.target.value)}>{exams.map((e:any)=><option key={e.id} value={e.id}>{e.name} · {e.className}</option>)}</select>
       <select style={{width:200}} value={subject} onChange={e=>setSubject(e.target.value)}>{db.subjects.map((s:any)=><option key={s.id}>{s.name}</option>)}</select>
-      {canEdit&&<button className="btn sm" onClick={save}>✓ {t("saveMarks")}</button>}
+      {canEdit&&<button className="btn sm" onClick={save}><Icon name="check" size={14}/> {t("saveMarks")}</button>}
     </div>
     <div className="grid" style={{gridTemplateColumns:"minmax(0,1.25fr) minmax(300px,380px)"}}>
       <div className="tablewrap"><table><thead><tr><th>Roll</th><th>{t("students")}</th><th>{subject} /100</th><th>Grade</th></tr></thead>
       <tbody>{students.map((s:any)=>{const v=Number(val(s.id)||0);return(<tr key={s.id}><td>{s.roll}</td><td><b>{s.name}</b><div className="small muted">{s.id}</div></td>
         <td><input type="number" min={0} max={100} style={{width:100}} disabled={!canEdit} value={val(s.id)} onChange={e=>setVals({...vals,[s.id]:e.target.value})}/></td>
         <td><span className="pill">{gradeOf(v)[0]} · {gradeOf(v)[1].toFixed(2)}</span></td></tr>);})}</tbody></table></div>
-      <div><h3>🏆 {t("merit")}</h3>{merit.map((r:any)=>(<div key={r.student.id} className="demoacc"><span>{r.position===1?"🥇":r.position===2?"🥈":r.position===3?"🥉":"#"+r.position} {r.student.name}</span><b>GPA {r.gpa.toFixed(2)} · {r.total}</b></div>))}
+      <div><h3><span className="hicon"><Icon name="trophy" size={17}/></span> {t("merit")}</h3>{merit.map((r:any)=>(<div key={r.student.id} className="demoacc"><span>{r.position<=3?<span className={"medal m"+r.position}><Icon name="trophy" size={13}/>{r.position}</span>:"#"+r.position} {r.student.name}</span><b>GPA {r.gpa.toFixed(2)} · {r.total}</b></div>))}
       {merit.length===0&&<p className="muted">{t("noData")}</p>}</div>
     </div>
   </div>);
@@ -561,20 +561,20 @@ function Marksheet({ctx}:any){
   const [sid,setSid]=useState(""); const [examId,setExamId]=useState("");
   const student=students.find((s:any)=>s.id===sid)||students[0];
   const exam=exams.find((e:any)=>e.id===examId)||exams[0];
-  if(!student||!exam)return <div className="glass card">🦉 {t("noData")}</div>;
+  if(!student||!exam)return <div className="glass card"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</div>;
   const res=computeResult(db,exam.id,student.id);
   const classmates=db.students.filter((s:any)=>s.className===student.className);
   const merit=meritList(db,exam.id,classmates); const mine=merit.find((r:any)=>r.student.id===student.id);
   const sheet=(<div className="sheet" style={{border:"3px double #0d9488",borderRadius:16,padding:26,background:"#fff",color:"#123332"}}>
     <div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:72}}/>}
       <h1 style={{margin:"6px 0"}}>{S.schoolName}</h1><div>{S.address}</div><div>{S.phone} · {S.email}</div>
-      <h2 style={{marginTop:14}}>🎓 {lang==="bn"?"মার্কশিট / নম্বরপত্র":"Marksheet / Transcript"}</h2><div>{exam.name} · {exam.academicYear||S.academicYear}</div></div>
+      <h2 style={{marginTop:14}}><span className="hicon"><Icon name="cap" size={17}/></span> {lang==="bn"?"মার্কশিট / নম্বরপত্র":"Marksheet / Transcript"}</h2><div>{exam.name} · {exam.academicYear||S.academicYear}</div></div>
     <div className="flex between wrap" style={{margin:"18px 0"}}>
       <div>{student.photo&&<img src={student.photo} style={{width:84,height:84,borderRadius:14,objectFit:"cover"}}/>}
       <div><b>{student.name}</b></div><div>ID: {student.id} · Roll: {student.roll}</div><div>{student.className} · Section {student.section} · {student.group}</div></div>
       <div style={{textAlign:"right"}}><div style={{fontSize:34,fontWeight:900,color:"#0d9488"}}>GPA {res.gpa.toFixed(2)}</div>
       <div>Grade: <b>{res.grade}</b> · Position: <b>{mine?mine.position:"—"}</b></div>
-      <div>Result: <b style={{color:res.passed?"#15803d":"#be123c"}}>{res.passed?"PASSED ✅":"FAILED ❌"}</b></div></div>
+      <div>Result: <b style={{color:res.passed?"#15803d":"#be123c"}}>{res.passed?<><Icon name="checkCircle" size={16}/> PASSED</>:<><Icon name="xCircle" size={16}/> FAILED</>}</b></div></div>
     </div>
     <div className="tablewrap"><table><thead><tr><th>Subject</th><th>Theory</th><th>MCQ</th><th>Practical</th><th>Total</th><th>Grade</th><th>Point</th></tr></thead>
     <tbody>{res.rows.map((m:any)=>(<tr key={m.id}><td><b>{m.subject}</b></td><td>{m.theory}</td><td>{m.mcq}</td><td>{m.practical}</td><td><b>{m.total}</b></td><td>{gradeOf(m.total)[0]}</td><td>{gradeOf(m.total)[1].toFixed(2)}</td></tr>))}
@@ -587,11 +587,11 @@ function Marksheet({ctx}:any){
     <div className="glass card" style={{marginBottom:16}}><div className="toolbar" style={{margin:0}}>
       <select style={{width:280}} value={student.id} onChange={e=>setSid(e.target.value)}>{students.map((s:any)=><option key={s.id} value={s.id}>{s.name} · {s.className}-{s.section} · Roll {s.roll}</option>)}</select>
       <select style={{width:300}} value={exam.id} onChange={e=>setExamId(e.target.value)}>{exams.map((e:any)=><option key={e.id} value={e.id}>{e.name}</option>)}</select>
-      <button className="btn" onClick={()=>doPrint(sheet)}>🖨️ {t("print")} / PDF</button>
-      <button className="btn gold" onClick={()=>doPrint(<div>{students.map((s:any)=>{const r=computeResult(db,exam.id,s.id);return(<div key={s.id} style={{pageBreakAfter:"always",marginBottom:24}}><h2 style={{textAlign:"center"}}>{S.schoolName} — {exam.name}</h2><p><b>{s.name}</b> · {s.id} · {s.className}-{s.section} · Roll {s.roll} · GPA {r.gpa.toFixed(2)} · {r.passed?"PASSED":"FAILED"}</p><table><thead><tr><th>Subject</th><th>Total</th><th>Grade</th></tr></thead><tbody>{r.rows.map((m:any)=><tr key={m.id}><td>{m.subject}</td><td>{m.total}</td><td>{gradeOf(m.total)[0]}</td></tr>)}</tbody></table></div>);})}</div>)}>📚 Bulk Marksheets (PDF)</button>
+      <button className="btn" onClick={()=>doPrint(sheet)}><Icon name="printer" size={15}/> {t("print")} / PDF</button>
+      <button className="btn gold" onClick={()=>doPrint(<div>{students.map((s:any)=>{const r=computeResult(db,exam.id,s.id);return(<div key={s.id} style={{pageBreakAfter:"always",marginBottom:24}}><h2 style={{textAlign:"center"}}>{S.schoolName} — {exam.name}</h2><p><b>{s.name}</b> · {s.id} · {s.className}-{s.section} · Roll {s.roll} · GPA {r.gpa.toFixed(2)} · {r.passed?"PASSED":"FAILED"}</p><table><thead><tr><th>Subject</th><th>Total</th><th>Grade</th></tr></thead><tbody>{r.rows.map((m:any)=><tr key={m.id}><td>{m.subject}</td><td>{m.total}</td><td>{gradeOf(m.total)[0]}</td></tr>)}</tbody></table></div>);})}</div>)}><Icon name="subjects" size={15}/> Bulk Marksheets (PDF)</button>
     </div></div>
     {sheet}
-    <div className="glass card" style={{marginTop:16}}><h3>🏆 {t("merit")} · {student.className}</h3>
+    <div className="glass card" style={{marginTop:16}}><h3><span className="hicon"><Icon name="trophy" size={17}/></span> {t("merit")} · {student.className}</h3>
       {merit.map((r:any)=>(<div key={r.student.id} className="demoacc"><span>#{r.position} {r.student.name}</span><b>GPA {r.gpa.toFixed(2)} · Total {r.total}</b></div>))}</div>
   </div>);
 }
@@ -608,11 +608,11 @@ function TeacherSchedule({ctx}:any){
       {user.role!=="Teacher"&&<select style={{width:260}} value={teacher?teacher.id:""} onChange={e=>setTid(e.target.value)}>{teachers.map((x:any)=><option key={x.id} value={x.id}>{x.name} · {x.subject}</option>)}</select>}
       <span className="pill">{lang==="bn"?"আজ":"Today"}: {todayName} · {rows.filter((r:any)=>r.day===todayName).length} classes</span></div>
     {days.map(day=>{const dayRows=rows.filter((r:any)=>r.day===day).sort((a:any,b:any)=>a.period-b.period);if(!dayRows.length)return null;
-      return(<div key={day} style={{marginBottom:16}}><h3>{day===todayName?"⭐ ":""}{day}</h3>
+      return(<div key={day} style={{marginBottom:16}}><h3>{day===todayName?<span className="hicon"><Icon name="events" size={14}/></span>:null} {day}</h3>
       <div className="grid" style={{gridTemplateColumns:"repeat(auto-fill,minmax(210px,1fr))"}}>{dayRows.map((r:any)=>(<div key={r.id} className="glass" style={{padding:14}}>
         <div className="pill">Period {r.period} · {r.start}–{r.end}</div><div style={{fontWeight:900,marginTop:8}}>{r.subject}</div>
         <div className="small muted">{r.className}-{r.section} · {r.room}</div></div>))}</div></div>);})}
-    {rows.length===0&&<p className="muted">🦉 {t("noData")}</p>}
+    {rows.length===0&&<p className="muted"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</p>}
   </div>);
 }
 
@@ -625,17 +625,17 @@ function Portal({ctx}:any){
   return(<div>
     <section className="glass hero" style={{marginBottom:16}}><div className="flex wrap"><Owl size={110}/>
       <div><h1>{t("portal")} · {user.role}</h1><p className="muted">{person?<><b>{person.name}</b> · {person.id} {linkedStudent?`· ${linkedStudent.className}-${linkedStudent.section} · Roll ${linkedStudent.roll}`:`· ${linkedTeacher.subject} · ${linkedTeacher.assignedClass}`}</>:user.name}</p>
-      <div className="flex wrap">{[["attendance","✅"],["marksheet","🏅"],["routine","🗓️"],["homework","✏️"],["notices","📌"],["fees","💰"],["idcards","🪪"]].filter(([m])=>ctx.allowed(m)).map(([m,ic])=><button key={m} className="btn ghost sm" onClick={()=>setMod(m)}>{ic} {t(m)}</button>)}</div></div></div></section>
+      <div className="flex wrap">{[["attendance","attendance"],["marksheet","marksheet"],["routine","routine"],["homework","homework"],["notices","notices"],["fees","fees"],["idcards","idcards"]].filter(([m])=>ctx.allowed(m)).map(([m,ic])=><button key={m} className="btn ghost sm" onClick={()=>setMod(m)}><Icon name={ic} size={14}/> {t(m)}</button>)}</div></div></div></section>
     <div className="grid kpis">
-      <div className="glass kpi"><div style={{fontSize:28}}>✅</div><div className="num">{pct}%</div><div className="lab">{t("attendance")}</div></div>
-      <div className="glass kpi"><div style={{fontSize:28}}>💰</div><div className="num">{money(due)}</div><div className="lab">{t("pendingFees")}</div></div>
-      <div className="glass kpi"><div style={{fontSize:28}}>✏️</div><div className="num">{visible("homework").length}</div><div className="lab">{t("homework")}</div></div>
-      <div className="glass kpi"><div style={{fontSize:28}}>🎉</div><div className="num">{db.events.length}</div><div className="lab">{t("upcomingEvents")}</div></div>
+      <div className="glass kpi"><div className="kpiic2"><Icon name="attendance" size={19}/></div><div className="num">{pct}%</div><div className="lab">{t("attendance")}</div></div>
+      <div className="glass kpi"><div className="kpiic2"><Icon name="fees" size={19}/></div><div className="num">{money(due)}</div><div className="lab">{t("pendingFees")}</div></div>
+      <div className="glass kpi"><div className="kpiic2"><Icon name="homework" size={19}/></div><div className="num">{visible("homework").length}</div><div className="lab">{t("homework")}</div></div>
+      <div className="glass kpi"><div className="kpiic2"><Icon name="party" size={19}/></div><div className="num">{db.events.length}</div><div className="lab">{t("upcomingEvents")}</div></div>
     </div>
     <div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(300px,1fr))",marginTop:16}}>
-      <div className="glass card"><h3>📌 {t("notices")}</h3>{visible("notices").slice(0,4).map((n:any)=><div key={n.id} className="demoacc"><span>{n.title}</span><b>{n.date}</b></div>)}</div>
-      <div className="glass card"><h3>🎉 {t("events")}</h3>{db.events.slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.title}</span><b>{e.date}</b></div>)}</div>
-      <div className="glass card"><h3>✏️ {t("homework")}</h3>{visible("homework").slice(0,4).map((h:any)=><div key={h.id} className="demoacc"><span>{h.title}</span><b>{h.dueDate}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="pin" size={17}/></span> {t("notices")}</h3>{visible("notices").slice(0,4).map((n:any)=><div key={n.id} className="demoacc"><span>{n.title}</span><b>{n.date}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="party" size={17}/></span> {t("events")}</h3>{db.events.slice(0,4).map((e:any)=><div key={e.id} className="demoacc"><span>{e.title}</span><b>{e.date}</b></div>)}</div>
+      <div className="glass card"><h3><span className="hicon"><Icon name="homework" size={17}/></span> {t("homework")}</h3>{visible("homework").slice(0,4).map((h:any)=><div key={h.id} className="demoacc"><span>{h.title}</span><b>{h.dueDate}</b></div>)}</div>
     </div>
   </div>);
 }
@@ -645,19 +645,19 @@ function IdCards({ctx}:any){
   const people=[...visible("students").map((s:any)=>({...s,kind:"Student",sub:s.className+"-"+s.section+" · Roll "+s.roll})),
                 ...visible("teachers").map((s:any)=>({...s,kind:"Teacher",sub:s.designation+" · "+s.subject}))];
   const card=(p:any)=>(<div className="idcard" key={p.id}>
-    <div className="flex">{S.logo?<img src={S.logo} style={{width:46,height:46,borderRadius:12,objectFit:"cover"}}/>:<div className="logo" style={{width:46,height:46,flexBasis:46}}>🎓</div>}
+    <div className="flex">{S.logo?<img src={S.logo} style={{width:46,height:46,borderRadius:12,objectFit:"cover"}}/>:<div className="logo" style={{width:46,height:46,flexBasis:46}}><Icon name="cap" size={22}/></div>}
       <div><div style={{fontWeight:900,lineHeight:1.15}}>{S.schoolName}</div><div className="small">{p.kind} ID Card</div></div></div>
     <div className="flex" style={{marginTop:14}}>{p.photo?<img src={p.photo} style={{width:76,height:76,borderRadius:16,objectFit:"cover"}}/>:<span className="avatar" style={{width:76,height:76,fontSize:30,flexBasis:76}}>{String(p.name).slice(0,1)}</span>}
       <div><div style={{fontWeight:900,fontSize:18}}>{p.name}</div><div className="small">{p.sub}</div><div className="small">ID: <b>{p.id}</b></div>
       {p.blood&&<div className="small">Blood: {p.blood}</div>}<div className="small">{p.phone}</div></div>
       <div style={{marginLeft:"auto"}}><QRPattern seedStr={p.id}/></div></div>
-    <div className="flex between" style={{marginTop:12}}><span className="small">{S.phone}</span><span className="small">Principal ✍️</span></div>
+    <div className="flex between" style={{marginTop:12}}><span className="small">{S.phone}</span><span className="small">Principal</span></div>
   </div>);
   return(<div><div className="glass card" style={{marginBottom:16}}><div className="toolbar" style={{margin:0}}>
-    <h2 style={{margin:0}}>🪪 {t("idcards")} ({people.length})</h2>
-    <button className="btn" onClick={()=>doPrint(<div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(card)}</div>)}>🖨️ {lang==="bn"?"সব প্রিন্ট / PDF":"Print All / PDF"}</button></div></div>
-    <div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(p=>(<div key={p.id}>{card(p)}<button className="btn ghost sm" style={{marginTop:8}} onClick={()=>doPrint(card(p))}>🖨️ {t("print")}</button></div>))}</div>
-    {people.length===0&&<div className="glass card">🦉 {t("noData")}</div>}</div>);
+    <h2 style={{margin:0}}><span className="hicon"><Icon name="idcards" size={17}/></span> {t("idcards")} ({people.length})</h2>
+    <button className="btn" onClick={()=>doPrint(<div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(card)}</div>)}><Icon name="printer" size={15}/> {lang==="bn"?"সব প্রিন্ট / PDF":"Print All / PDF"}</button></div></div>
+    <div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(p=>(<div key={p.id}>{card(p)}<button className="btn ghost sm" style={{marginTop:8}} onClick={()=>doPrint(card(p))}><Icon name="printer" size={15}/> {t("print")}</button></div>))}</div>
+    {people.length===0&&<div className="glass card"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</div>}</div>);
 }
 
 function Reports({ctx}:any){
@@ -676,13 +676,13 @@ function Reports({ctx}:any){
     </div>
     <div className="glass card"><div className="toolbar">
       <select style={{width:280}} value={coll} onChange={e=>setColl(e.target.value)}>{options.map(([v,lab])=><option key={v} value={v}>{lab}</option>)}</select>
-      <div className="grow"><input placeholder="🔎 Search…" value={q} onChange={e=>setQ(e.target.value)}/></div>
-      <button className="btn sm" onClick={()=>exportCsv(coll+"-report",rows)}>⬇ {t("exportCsv")}</button>
-      <button className="btn gold sm" onClick={()=>ctx.doPrint(<div><h2 style={{textAlign:"center"}}>{db.settings.schoolName} — {coll} report</h2><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"")}</td>)}</tr>)}</tbody></table></div>)}>🖨️ {t("print")} / PDF</button>
+      <div className="grow"><input placeholder="Search…" value={q} onChange={e=>setQ(e.target.value)}/></div>
+      <button className="btn sm" onClick={()=>exportCsv(coll+"-report",rows)}><Icon name="download" size={14}/> {t("exportCsv")}</button>
+      <button className="btn gold sm" onClick={()=>ctx.doPrint(<div><h2 style={{textAlign:"center"}}>{db.settings.schoolName} — {coll} report</h2><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"")}</td>)}</tr>)}</tbody></table></div>)}><Icon name="printer" size={15}/> {t("print")} / PDF</button>
     </div>
     <div className="tablewrap"><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead>
     <tbody>{rows.slice(0,60).map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"—")}</td>)}</tr>)}
-    {rows.length===0&&<tr><td className="muted" style={{textAlign:"center",padding:24}}>🦉 {t("noData")}</td></tr>}</tbody></table></div>
+    {rows.length===0&&<tr><td className="muted" style={{textAlign:"center",padding:24}}><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</td></tr>}</tbody></table></div>
     <div className="small muted" style={{marginTop:10}}>{rows.length} records</div></div>
   </div>);
 }
@@ -692,18 +692,18 @@ function Notifications({ctx}:any){
   const [form,setForm]=useState({title:"",body:"",audience:"All"});
   const canSend=["Super Admin","School Admin","Principal","Teacher"].includes(user.role);
   return(<div className="grid" style={{gridTemplateColumns:"minmax(0,1.25fr) minmax(300px,380px)",alignItems:"start"}}>
-    <div className="glass card"><h2>🔔 {t("notifications")}</h2>
+    <div className="glass card"><h2><span className="hicon"><Icon name="notifications" size={17}/></span> {t("notifications")}</h2>
       {visible("notifications").map((n:any)=>(<div key={n.id} className="glass" style={{padding:14,marginBottom:10,opacity:n.read?.75:1}}>
-        <div className="flex between"><b>{n.read?"":"🆕 "}{n.title}</b><span className="small muted">{n.date}</span></div>
+        <div className="flex between"><b>{!n.read&&<span className="pill gold" style={{marginRight:6}}>NEW</span>}{n.title}</b><span className="small muted">{n.date}</span></div>
         <div className="small muted" style={{margin:"6px 0"}}>{n.body} · {n.audience}</div>
-        {!n.read&&<button className="btn ghost sm" onClick={()=>setDb((d:any)=>({...d,notifications:d.notifications.map((x:any)=>x.id===n.id?{...x,read:true}:x)}))}>✓ Mark read</button>}
+        {!n.read&&<button className="btn ghost sm" onClick={()=>setDb((d:any)=>({...d,notifications:d.notifications.map((x:any)=>x.id===n.id?{...x,read:true}:x)}))}><Icon name="check" size={14}/> Mark read</button>}
       </div>))}
-      {visible("notifications").length===0&&<p className="muted">🦉 {t("noData")}</p>}</div>
-    {canSend&&<div className="glass card"><h2>📣 {lang==="bn"?"নতুন বিজ্ঞপ্তি পাঠান":"Send Notification"}</h2>
+      {visible("notifications").length===0&&<p className="muted"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</p>}</div>
+    {canSend&&<div className="glass card"><h2><span className="hicon"><Icon name="megaphone" size={17}/></span> {lang==="bn"?"নতুন বিজ্ঞপ্তি পাঠান":"Send Notification"}</h2>
       <label>Title</label><input value={form.title} onChange={e=>setForm({...form,title:e.target.value})} style={{marginBottom:12}}/>
       <label>Message</label><textarea rows={3} value={form.body} onChange={e=>setForm({...form,body:e.target.value})} style={{marginBottom:12}}/>
       <label>Audience</label><select value={form.audience} onChange={e=>setForm({...form,audience:e.target.value})} style={{marginBottom:16}}>{["All","Student","Guardian","Teacher"].map(a=><option key={a}>{a}</option>)}</select>
-      <button className="btn" onClick={()=>{if(!form.title)return;setDb((d:any)=>({...d,notifications:[{id:uid("NOT"),...form,date:today(),read:false,isDemo:false},...d.notifications]}));setForm({title:"",body:"",audience:"All"});showToast("Notification sent ✓");}}>Send 🔔</button>
+      <button className="btn" onClick={()=>{if(!form.title)return;setDb((d:any)=>({...d,notifications:[{id:uid("NOT"),...form,date:today(),read:false,isDemo:false},...d.notifications]}));setForm({title:"",body:"",audience:"All"});showToast("Notification sent");}}><Icon name="notifications" size={15}/> Send</button>
       <p className="small muted">Email/SMS/WhatsApp gateways need provider credentials — in-app notifications work out of the box.</p></div>}
   </div>);
 }
@@ -713,18 +713,18 @@ function Settings({ctx}:any){
   const [form,setForm]=useState<any>({...S});
   const admin=["Super Admin","School Admin"].includes(user.role);
   function img(k:string,file:File){const r=new FileReader();r.onload=()=>{const v=String(r.result);setForm((f:any)=>({...f,[k]:v}));
-    setDb((d:any)=>({...d,settings:{...d.settings,[k]:v}}));showToast("✓ "+k+" updated — it now shows in sidebar, marksheet, ID cards & receipts");};r.readAsDataURL(file);}
-  function save(){setDb((d:any)=>({...d,settings:{...d.settings,...form}}));showToast(lang==="bn"?"সেটিংস সংরক্ষণ হয়েছে ✓":"Settings saved ✓");}
+    setDb((d:any)=>({...d,settings:{...d.settings,[k]:v}}));showToast(k+" updated — it now shows in sidebar, marksheet, ID cards & receipts");};r.readAsDataURL(file);}
+  function save(){setDb((d:any)=>({...d,settings:{...d.settings,...form}}));showToast(lang==="bn"?"সেটিংস সংরক্ষণ হয়েছে":"Settings saved");}
   function clearDemo(){if(!confirm(lang==="bn"?"সব ডেমো ডেটা মুছে ফেলবেন? আসল রেকর্ড থাকবে।":"Clear all demo data? Real records stay."))return;
     setDb((d:any)=>{const nd:any={...d};Object.keys(nd).forEach(k=>{if(Array.isArray(nd[k]))nd[k]=nd[k].filter((r:any)=>!r.isDemo);});
       nd.settings={...nd.settings,schoolName:nd.settings.schoolName.replace(" (Demo)","")};return nd;});
-    showToast(lang==="bn"?"ডেমো ডেটা মুছে ফেলা হয়েছে ✓":"Demo data cleared ✓");}
+    showToast(lang==="bn"?"ডেমো ডেটা মুছে ফেলা হয়েছে":"Demo data cleared");}
   function backup(){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="school-erp-backup.json";a.click();}
-  function restore(file:File){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(d.settings&&d.students){setDb(d);showToast("Backup restored ✓");}else showToast("Invalid backup file",true);}catch(e){showToast("Invalid backup file",true);}};r.readAsText(file);}
+  function restore(file:File){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(String(r.result));if(d.settings&&d.students){setDb(d);showToast("Backup restored");}else showToast("Invalid backup file",true);}catch(e){showToast("Invalid backup file",true);}};r.readAsText(file);}
   const fields:[string,string][]=[["schoolName","School Name"],["address","Address"],["phone","Phone"],["email","Email"],["website","Website"],["academicYear","Academic Year"],["openingTime","Opening Time"],["closingTime","Closing Time"],["workingDays","Working Days"],["breakTime","Break Time"]];
   return(<div className="grid" style={{gridTemplateColumns:"repeat(auto-fit,minmax(330px,1fr))",alignItems:"start"}}>
-    <div className="glass card"><h2>🎨 {t("logo")} & Branding</h2>
-      <div className="flex" style={{marginBottom:16}}>{form.logo?<img src={form.logo} style={{width:92,height:92,borderRadius:22,objectFit:"cover"}}/>:<div className="logo" style={{width:92,height:92,flexBasis:92,fontSize:44}}>🎓</div>}
+    <div className="glass card"><h2><span className="hicon"><Icon name="palette" size={17}/></span> {t("logo")} & Branding</h2>
+      <div className="flex" style={{marginBottom:16}}>{form.logo?<img src={form.logo} style={{width:64,height:64,borderRadius:16,objectFit:"cover"}}/>:<div className="logo" style={{width:64,height:64,flexBasis:64}}><Icon name="cap" size={30}/></div>}
         <div><div style={{fontWeight:900,fontSize:18}}>{form.schoolName}</div><div className="small muted">{lang==="bn"?"লোগো সাইডবার, মার্কশিট, আইডি কার্ড ও রসিদে দেখাবে।":"Logo appears in sidebar, marksheet, ID cards & receipts."}</div></div></div>
       {admin&&<><label>{t("uploadLogo")}</label><input type="file" accept="image/*" onChange={e=>e.target.files&&img("logo",e.target.files[0])} style={{marginBottom:10}}/>
       {form.logo&&<button className="btn coral sm" onClick={()=>{setForm({...form,logo:""});setDb((d:any)=>({...d,settings:{...d.settings,logo:""}}));}}>{t("remove")} Logo</button>}
@@ -732,16 +732,16 @@ function Settings({ctx}:any){
       <label>School Seal</label><input type="file" accept="image/*" onChange={e=>e.target.files&&img("seal",e.target.files[0])} style={{marginBottom:10}}/>
       <label>School Banner</label><input type="file" accept="image/*" onChange={e=>e.target.files&&img("banner",e.target.files[0])}/></>}
     </div>
-    <div className="glass card"><h2>⚙️ {t("settings")}</h2>
+    <div className="glass card"><h2><span className="hicon"><Icon name="settings" size={17}/></span> {t("settings")}</h2>
       <div className="formgrid">{fields.map(([k,lab])=>(<div key={k}><label>{lab}</label><input disabled={!admin} value={form[k]??""} onChange={e=>setForm({...form,[k]:e.target.value})}/></div>))}
       <div><label>Period Duration (min)</label><input type="number" disabled={!admin} value={form.periodDuration??45} onChange={e=>setForm({...form,periodDuration:Number(e.target.value)})}/></div>
       <div><label>Pass Mark</label><input type="number" disabled={!admin} value={form.passMark??33} onChange={e=>setForm({...form,passMark:Number(e.target.value)})}/></div></div>
-      {admin&&<button className="btn" style={{marginTop:16}} onClick={save}>{t("save")} ✓</button>}
+      {admin&&<button className="btn" style={{marginTop:16}} onClick={save}><Icon name="check" size={15}/> {t("save")}</button>}
       <div style={{borderTop:"1px solid rgba(20,184,166,.25)",marginTop:22,paddingTop:16}}>
-        <h3>🗄️ Data</h3><div className="flex wrap">
-          <button className="btn ghost sm" onClick={backup}>⬇ {t("backup")}</button>
-          {admin&&<label className="btn ghost sm" style={{margin:0}}>⬆ {t("restore")}<input type="file" accept=".json" hidden onChange={e=>e.target.files&&restore(e.target.files[0])}/></label>}
-          {admin&&<button className="btn coral sm" onClick={clearDemo}>🧹 {t("clearDemo")}</button>}
+        <h3><span className="hicon"><Icon name="database" size={17}/></span> Data</h3><div className="flex wrap">
+          <button className="btn ghost sm" onClick={backup}><Icon name="download" size={14}/> {t("backup")}</button>
+          {admin&&<label className="btn ghost sm" style={{margin:0}}><Icon name="upload" size={14}/> {t("restore")}<input type="file" accept=".json" hidden onChange={e=>e.target.files&&restore(e.target.files[0])}/></label>}
+          {admin&&<button className="btn coral sm" onClick={clearDemo}><Icon name="trash" size={14}/> {t("clearDemo")}</button>}
         </div>
         <p className="small muted">Data persists in this browser via localStorage. Use Backup to move it, or connect a database later (see README).</p>
       </div>
