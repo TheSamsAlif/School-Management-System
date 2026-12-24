@@ -417,3 +417,59 @@ input[type=checkbox]:checked{background:linear-gradient(135deg,#14b8a6,#22c55e);
 .dark .bottomnav button{color:#d9fff1}
 .dark .bottomnav button.active{color:#fff}
 .dark .idcard,.dark .idcard h1,.dark .idcard h2,.dark .idcard h3,.dark .idcard p,.dark .idcard td,.dark .idcard .muted{color:#0b2e2a}
+
+/* ===== Fix: printed/white surfaces always dark text (both themes) ===== */
+.sheet,.printsheet{color:#123332!important;background:#fff}
+.sheet h1,.printsheet h1{color:#0b3b36!important}
+.sheet h2,.sheet h3,.printsheet h2,.printsheet h3{color:#0f766e!important}
+.sheet p,.sheet div,.sheet span,.sheet b,.sheet li,
+.printsheet p,.printsheet div,.printsheet span,.printsheet b,.printsheet li{color:inherit}
+.sheet .muted,.sheet .small,.printsheet .muted,.printsheet .small{color:#475569!important}
+.sheet table,.printsheet table{color:#123332!important}
+.sheet th,.printsheet th{color:#134e4a!important;background:#ecfdf5;border-bottom:2px solid #99f6e4}
+.sheet td,.printsheet td{color:#123332!important;border-bottom:1px solid #ccfbf1}
+.sheet tr:hover td,.printsheet tr:hover td{background:#f0fdfa}
+.sheet a,.printsheet a{color:#0f766e!important}
+.dark .sheet h1,.dark .printsheet h1{color:#0b3b36!important}
+.dark .sheet h2,.dark .sheet h3,.dark .printsheet h2,.dark .printsheet h3{color:#0f766e!important}
+.dark .sheet p,.dark .sheet td,.dark .sheet li,.dark .sheet label,
+.dark .printsheet p,.dark .printsheet td,.dark .printsheet li,.dark .printsheet label{color:#123332!important}
+.dark .sheet th,.dark .printsheet th{color:#134e4a!important}
+.dark .sheet .muted,.dark .sheet .small,.dark .printsheet .muted,.dark .printsheet .small{color:#475569!important}
+.dark .sheet svg text,.dark .printsheet svg text{fill:#123332}
+.idcard{color:#0b2e2a!important}
+.idcard h1,.idcard h2,.idcard h3,.idcard p,.idcard td,.idcard th,.idcard .small,.idcard .muted,.dark .idcard .small{color:#0b2e2a!important}
+@media print{
+  .sheet,.printsheet,.idcard{color:#111!important;background:#fff!important}
+  .sheet h1,.sheet h2,.sheet h3,.printsheet h1,.printsheet h2,.printsheet h3,
+  .sheet p,.sheet td,.sheet th,.printsheet p,.printsheet td,.printsheet th{color:#111!important}
+}
+
+/* ===== Fix: sidebar slim icon rail matching Muse version ===== */
+.sidebar{width:84px;flex:0 0 84px;padding:16px 10px 14px;align-items:stretch}
+.sidebar.open{width:260px;flex-basis:260px;padding:16px 14px 14px}
+.sidebar .brand{flex:0 0 auto;justify-content:center;padding:0 0 16px;min-height:70px}
+.sidebar.open .brand{justify-content:flex-start;padding:0 4px 16px;gap:12px}
+.sidebar .logo{width:54px;height:54px;flex:0 0 54px;border-radius:17px}
+.sidebar .brandtext{min-width:0}
+.sidebar .brandtext>div:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navscroll{flex:1 1 auto;min-height:0;gap:6px;padding:2px 0;align-items:center}
+.sidebar.open .navscroll{align-items:stretch}
+.navitem{flex:0 0 auto;width:56px;height:48px;min-height:48px;margin:0 auto;padding:0;border-radius:16px;justify-content:center;align-items:center}
+.sidebar.open .navitem{width:100%;height:48px;margin:0;padding:0 14px;justify-content:flex-start;gap:13px}
+.navitem .ic{width:24px;height:24px;flex:0 0 24px;align-items:center;justify-content:center}
+.navitem .ic svg{display:block}
+.navitem .navlabel{line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+.sidefoot{flex:0 0 auto;justify-content:center;padding-top:14px;margin-top:10px;gap:10px}
+.sidebar:not(.open) .sidefoot{flex-direction:column;align-items:center}
+.sidebar.open .sidefoot{flex-direction:row;align-items:center}
+.sideavatar{width:50px;height:50px;flex:0 0 50px;font-size:16px}
+.logoutbtn{width:50px;height:46px;flex:0 0 50px;border-radius:15px}
+.sidebar.open .logoutbtn{width:46px;flex-basis:46px}
+@media(max-width:900px){
+  .sidebar,.sidebar.open{width:min(300px,86vw);flex-basis:auto;padding:18px 14px 16px}
+  .sidebar .brand{justify-content:flex-start;padding:0 4px 16px}
+  .navscroll{align-items:stretch}
+  .sidebar .navitem{width:100%;height:50px;min-height:50px;margin:0;padding:0 14px;justify-content:flex-start;gap:13px}
+  .sidebar .sidefoot{flex-direction:row;justify-content:flex-start}
+}
