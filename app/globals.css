@@ -949,3 +949,38 @@ td{padding:7px 9px}
     input[type=checkbox]{width:18px!important;height:18px!important;min-height:18px!important}
   }
 }
+
+/* ===== FINAL: tiny premium circle checkbox (15px) — overrides generic input rules ===== */
+@media screen{
+  input[type=checkbox],.logincard input[type=checkbox],label>input[type=checkbox],.remember input[type=checkbox]{
+    appearance:none!important;-webkit-appearance:none!important;
+    width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important;max-width:15px!important;max-height:15px!important;
+    flex:0 0 15px!important;padding:0!important;margin:0!important;font-size:0!important;line-height:0!important;
+    border-radius:50%!important;border:1.2px solid rgba(20,184,166,.6)!important;
+    background:transparent!important;box-shadow:none!important;
+    display:inline-grid!important;place-content:center;vertical-align:middle;cursor:pointer;
+  }
+  input[type=checkbox]::before,.logincard input[type=checkbox]::before{
+    content:"";width:7px!important;height:7px!important;background:#fff;
+    clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%);
+    transform:scale(0);transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  input[type=checkbox]:checked,.logincard input[type=checkbox]:checked{
+    background:linear-gradient(135deg,#14b8a6,#22c55e)!important;border-color:transparent!important;
+    box-shadow:0 2px 6px rgba(20,184,166,.3)!important;
+  }
+  input[type=checkbox]:checked::before{transform:scale(1)}
+  input[type=checkbox]:hover{border-color:#14b8a6!important;box-shadow:0 0 0 3px rgba(20,184,166,.14)!important}
+  input[type=checkbox]:active{transform:scale(.9)}
+  input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(20,184,166,.32)!important}
+  .dark input[type=checkbox]{border-color:rgba(94,234,212,.65)!important;background:rgba(8,52,47,.5)!important}
+  .dark input[type=checkbox]:checked{background:linear-gradient(135deg,#14b8a6,#22c55e)!important}
+  label:has(>input[type=checkbox]),.checklabel,.remember{
+    display:inline-flex!important;align-items:center;gap:7px;min-height:28px;
+    padding:3px 6px 3px 2px;font-size:12.5px!important;font-weight:600;cursor:pointer;
+  }
+  @media(max-width:900px){
+    label:has(>input[type=checkbox]),.checklabel,.remember{min-height:36px}
+    input[type=checkbox],.logincard input[type=checkbox]{width:15px!important;height:15px!important;min-height:15px!important;min-width:15px!important;padding:0!important;font-size:0!important}
+  }
+}
