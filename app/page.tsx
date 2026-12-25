@@ -187,7 +187,10 @@ export default function App(){
   }
   function deleteRecord(coll:string,id:string){ if(!confirm(lang==="bn"?"মুছে ফেলবেন?":"Delete this record?"))return;
     setDb((d:any)=>({...d,[coll]:(d[coll]||[]).filter((r:any)=>r.id!==id)})); showToast(lang==="bn"?"মুছে ফেলা হয়েছে":"Deleted"); }
-  function doPrint(node:any){ setPrintNode(node); setTimeout(()=>window.print(),250); }
+  function doPrint(node:any){ setPrintNode(node);
+    const go=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>window.print(),60)));
+    if(document.fonts&&document.fonts.ready){document.fonts.ready.then(go);}else{go();} }
+  useEffect(()=>{ const clear=()=>setPrintNode(null); window.addEventListener("afterprint",clear); return ()=>window.removeEventListener("afterprint",clear); },[]);
   function exportCsv(coll:string,rows:any[]){ if(!rows.length){showToast(t("noData"),true);return;}
     const keys=Object.keys(rows[0]).filter(k=>k!=="photo"&&k!=="password");
     const csv=[keys.join(","),...rows.map(r=>keys.map(k=>'"'+String(r[k]??"").replace(/"/g,'""')+'"').join(","))].join("\n");
@@ -200,7 +203,7 @@ export default function App(){
 
   const navItems=NAV.filter(([m])=>allowed(m));
   const searchResults=query.trim()? [...visible("students").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.name+" · "+s.className,mod:"students"})),...visible("teachers").filter((s:any)=>s.name.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.name+" · "+s.subject,mod:"teachers"})),...visible("notices").filter((s:any)=>s.title.toLowerCase().includes(query.toLowerCase())).map((s:any)=>({label:s.title,mod:"notices"}))].slice(0,8):[];
-  const ctx={db,setDb,user,lang,t,num,visible,canWrite,saveRecord,deleteRecord,exportCsv,doPrint,showToast,setModal,setMod,linkedStudent,linkedTeacher,allowed};
+  const ctx={db,setDb,user,lang,t,num,visible,canWrite,saveRecord,deleteRecord,exportCsv,doPrint,setPrintNode,showToast,setModal,setMod,linkedStudent,linkedTeacher,allowed};
 
   const initials=user.name.split(" ").filter(Boolean).slice(0,2).map((w:string)=>w[0]).join("").toUpperCase();
   const bottomNav=[["dashboard"],["marksheet"],["notices"],["fees"]].filter(([m])=>allowed(m));
@@ -453,10 +456,10 @@ function GenericModule({mod,ctx}:any){
     const news=lines.slice(1).filter(Boolean).map((line,i)=>{const vals=line.split(",");const o:any={id:uid(PREFIX[cfg.coll]),isDemo:false};head.forEach((h,j)=>o[h]=vals[j]?vals[j].trim():"");return o;});
     ctx.setDb((d:any)=>({...d,[cfg.coll]:[...news,...(d[cfg.coll]||[])]})); showToast(news.length+" imported"); }; r.readAsText(file); }
   const S=db.settings;
-  function receipt(f:any){doPrint(<div><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><p>{S.address} · {S.phone}</p><h2>Fee Receipt · {f.id}</h2></div>
+  function receipt(f:any){doPrint(<div className="printdoc"><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><p>{S.address} · {S.phone}</p><h2>Fee Receipt · {f.id}</h2></div>
     <table><tbody>{[["Student",f.studentName+" ("+f.studentId+")"],["Class",f.className],["Fee Type",f.type],["Month",f.month],["Amount",money(f.amount)],["Discount",money(f.discount)],["Paid",money(f.paidAmount)],["Due",money(Math.max(0,f.amount-f.discount-f.paidAmount))],["Status",f.status],["Date",f.date||today()]].map(([k,v],i)=><tr key={i}><th style={{textAlign:"left"}}>{k}</th><td>{v}</td></tr>)}</tbody></table>
     <p style={{marginTop:48}}>___________________<br/>Received by</p></div>);}
-  function slip(p:any){doPrint(<div><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><h2>Salary Slip · {p.month}</h2></div>
+  function slip(p:any){doPrint(<div className="printdoc"><div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:64}}/>}<h1>{S.schoolName}</h1><h2>Salary Slip · {p.month}</h2></div>
     <table><tbody>{[["Teacher",p.teacherName+" ("+p.teacherId+")"],["Basic",money(p.basic)],["Allowances",money(p.allowance)],["Bonus",money(p.bonus)],["Deductions","-"+money(p.deduction)],["Net Salary",money(p.net)],["Status",p.status]].map(([k,v],i)=><tr key={i}><th style={{textAlign:"left"}}>{k}</th><td>{v}</td></tr>)}</tbody></table>
     <p style={{marginTop:48}}>___________________<br/>Principal Signature</p></div>);}
   return(<div className="glass card modulecard">
@@ -555,44 +558,92 @@ function MarksEntry({ctx}:any){
   </div>);
 }
 
+
 function Marksheet({ctx}:any){
-  const {t,lang,db,visible,doPrint}=ctx; const S=db.settings;
+  const {t,lang,db,visible,doPrint,setPrintNode,num}=ctx; const S=db.settings; const bn=lang==="bn";
   const students=visible("students"); const exams=visible("exams");
   const [sid,setSid]=useState(""); const [examId,setExamId]=useState("");
   const student=students.find((s:any)=>s.id===sid)||students[0];
   const exam=exams.find((e:any)=>e.id===examId)||exams[0];
+  const L2=(en:string,b:string)=>bn?b:en;
+  function sheetFor(st:any){
+    const res=computeResult(db,exam.id,st.id);
+    const classmates=db.students.filter((s:any)=>s.className===st.className);
+    const merit=meritList(db,exam.id,classmates); const mine=merit.find((r:any)=>r.student.id===st.id);
+    const fullTotal=res.rows.reduce((a:number,m:any)=>{const sub=db.subjects.find((x:any)=>x.name===m.subject);return a+Number(sub?sub.totalMarks:100);},0);
+    const pct=fullTotal?Math.round(res.total/fullTotal*1000)/10:0;
+    const remarks=!res.passed?L2("Needs improvement. Guardian is requested to meet the class teacher.","আরও উন্নতি প্রয়োজন। অভিভাবককে শ্রেণি শিক্ষকের সঙ্গে দেখা করার অনুরোধ করা হলো।")
+      :res.gpa>=4.5?L2("Excellent result. Keep up the outstanding performance.","অসাধারণ ফলাফল। এই ধারাবাহিকতা ধরে রাখো।")
+      :res.gpa>=3.5?L2("Very good result. A little more effort will bring excellence.","খুব ভালো ফলাফল। আরেকটু চেষ্টা করলেই অসাধারণ হবে।")
+      :L2("Satisfactory result. Regular study will improve the grade.","সন্তোষজনক ফলাফল। নিয়মিত পড়াশোনায় গ্রেড আরও ভালো হবে।");
+    const info:[string,any][]=[
+      [L2("Student Name","শিক্ষার্থীর নাম"),st.name],[L2("Student ID","শিক্ষার্থী আইডি"),st.id],
+      [L2("Class","শ্রেণি"),st.className],[L2("Section","শাখা"),st.section],
+      [L2("Roll No.","রোল নম্বর"),num(st.roll)],[L2("Group","বিভাগ"),st.group||"General"],
+      [L2("Father's Name","পিতার নাম"),st.father||"—"],[L2("Mother's Name","মাতার নাম"),st.mother||"—"],
+      [L2("Date of Birth","জন্ম তারিখ"),st.dob?num(st.dob):"—"],[L2("Academic Year","শিক্ষাবর্ষ"),num(exam.academicYear||S.academicYear||"")]];
+    return(<div className="sheet marksheet" key={st.id}>
+      <div className="ms-band">
+        <div className="ms-logo">{S.logo?<img src={S.logo} alt=""/>:<span className="ms-logofallback"><Icon name="cap" size={34}/></span>}</div>
+        <div className="ms-school">
+          <div className="ms-schoolname">{S.schoolName}</div>
+          <div className="ms-address">{S.address}</div>
+          <div className="ms-contact">{[S.phone,S.email,S.website].filter(Boolean).join("  ·  ")}</div>
+        </div>
+        <div className="ms-bandbadge">{L2("ACADEMIC","শিক্ষা")}<br/>{L2("TRANSCRIPT","নম্বরপত্র")}</div>
+      </div>
+      <div className="ms-title"><span>{bn?"মার্কশিট / নম্বরপত্র":"MARKSHEET / TRANSCRIPT"}</span></div>
+      <div className="ms-examline">{exam.name} · {L2("Academic Year","শিক্ষাবর্ষ")} {num(exam.academicYear||S.academicYear||"")}</div>
+      <div className="ms-student">
+        <div className="ms-photo">{st.photo?<img src={st.photo} alt=""/>:<span>{String(st.name||"?").slice(0,1)}</span>}<small>{L2("Photo","ছবি")}</small></div>
+        <div className="ms-info">{info.map(([k,v])=>(<div className="ms-infoitem" key={k}><span>{k}</span><b>{v}</b></div>))}</div>
+        <div className={"ms-result "+(res.passed?"pass":"fail")}>
+          <small>GPA</small><div className="ms-gpa">{num(res.gpa.toFixed(2))}</div>
+          <div>{L2("Grade","গ্রেড")}: <b>{res.grade}</b></div>
+          <div>{L2("Position","মেধা স্থান")}: <b>{mine?num(mine.position):"—"}</b></div>
+          <div className="ms-status">{res.passed?L2("PASSED","উত্তীর্ণ"):L2("FAILED","অকৃতকার্য")}</div>
+        </div>
+      </div>
+      <table className="ms-table">
+        <thead><tr><th className="ms-left">{L2("Subject","বিষয়")}</th><th>{L2("Full Marks","পূর্ণমান")}</th><th>{L2("Theory","তত্ত্বীয়")}</th><th>{bn?"বহুনির্বাচনি":"MCQ"}</th><th>{L2("Practical","ব্যবহারিক")}</th><th>{L2("Obtained","প্রাপ্ত নম্বর")}</th><th>{L2("Grade","গ্রেড")}</th><th>{L2("Grade Point","গ্রেড পয়েন্ট")}</th></tr></thead>
+        <tbody>
+          {res.rows.map((m:any)=>{const sub=db.subjects.find((x:any)=>x.name===m.subject);const g=gradeOf(Number(m.total||0));
+            return(<tr key={m.id}><td className="ms-left"><b>{m.subject}</b></td><td>{num(sub?sub.totalMarks:100)}</td><td>{num(m.theory)}</td><td>{num(m.mcq)}</td><td>{num(m.practical)}</td><td><b>{num(m.total)}</b></td><td><span className="ms-grade">{g[0]}</span></td><td>{num(g[1].toFixed(2))}</td></tr>);})}
+          {res.rows.length===0&&<tr><td colSpan={8} className="ms-empty">{L2("No marks entered for this examination yet.","এই পরীক্ষার নম্বর এখনো এন্ট্রি করা হয়নি।")}</td></tr>}
+        </tbody>
+        <tfoot><tr><td className="ms-left">{L2("Grand Total","সর্বমোট")}</td><td>{num(fullTotal)}</td><td colSpan={3}></td><td>{num(res.total)}</td><td>{res.grade}</td><td>{num(res.gpa.toFixed(2))}</td></tr></tfoot>
+      </table>
+      <div className="ms-summary">
+        <div><small>{L2("Total Obtained","মোট প্রাপ্ত নম্বর")}</small><b>{num(res.total)} / {num(fullTotal)}</b></div>
+        <div><small>{L2("Percentage","শতকরা হার")}</small><b>{num(pct)}%</b></div>
+        <div><small>GPA</small><b>{num(res.gpa.toFixed(2))}</b></div>
+        <div><small>{L2("Result","ফলাফল")}</small><b className={res.passed?"ms-pass":"ms-fail"}>{res.passed?L2("Passed","উত্তীর্ণ"):L2("Failed","অকৃতকার্য")}</b></div>
+      </div>
+      <div className="ms-remarks"><b>{L2("Remarks","মন্তব্য")}:</b> {remarks}</div>
+      <div className="ms-signs">
+        <div className="ms-sign"><div className="ms-signspace"></div><div className="ms-signline"></div><b>{L2("Class Teacher","শ্রেণি শিক্ষক")}</b><small>{L2("Signature & Date","স্বাক্ষর ও তারিখ")}</small></div>
+        <div className="ms-seal">{S.seal?<img src={S.seal} alt=""/>:<span>{bn?"স্কুলের সিল":"SCHOOL SEAL"}</span>}</div>
+        <div className="ms-sign">{S.signature?<img className="ms-sigimg" src={S.signature} alt=""/>:<div className="ms-signspace"></div>}<div className="ms-signline"></div><b>{L2("Principal","অধ্যক্ষ")}</b><small>{S.schoolName}</small></div>
+      </div>
+      <div className="ms-footer">{S.schoolName} · {S.address} · {S.phone} — {L2("This is a computer-generated marksheet.","এটি কম্পিউটার-তৈরি মার্কশিট।")}</div>
+    </div>);
+  }
+  const sheet=student&&exam?sheetFor(student):null;
+  /* keep print area populated so browser Ctrl+P also prints the marksheet (not a blank page) */
+  useEffect(()=>{ if(sheet&&setPrintNode)setPrintNode(sheet); },[sid,examId,lang,db]);
   if(!student||!exam)return <div className="glass card"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</div>;
-  const res=computeResult(db,exam.id,student.id);
   const classmates=db.students.filter((s:any)=>s.className===student.className);
-  const merit=meritList(db,exam.id,classmates); const mine=merit.find((r:any)=>r.student.id===student.id);
-  const sheet=(<div className="sheet" style={{border:"3px double #0d9488",borderRadius:16,padding:26,background:"#fff",color:"#123332"}}>
-    <div style={{textAlign:"center"}}>{S.logo&&<img src={S.logo} style={{height:72}}/>}
-      <h1 style={{margin:"6px 0"}}>{S.schoolName}</h1><div>{S.address}</div><div>{S.phone} · {S.email}</div>
-      <h2 style={{marginTop:14}}><span className="hicon"><Icon name="cap" size={17}/></span> {lang==="bn"?"মার্কশিট / নম্বরপত্র":"Marksheet / Transcript"}</h2><div>{exam.name} · {exam.academicYear||S.academicYear}</div></div>
-    <div className="flex between wrap" style={{margin:"18px 0"}}>
-      <div>{student.photo&&<img src={student.photo} style={{width:84,height:84,borderRadius:14,objectFit:"cover"}}/>}
-      <div><b>{student.name}</b></div><div>ID: {student.id} · Roll: {student.roll}</div><div>{student.className} · Section {student.section} · {student.group}</div></div>
-      <div style={{textAlign:"right"}}><div style={{fontSize:34,fontWeight:900,color:"#0d9488"}}>GPA {res.gpa.toFixed(2)}</div>
-      <div>Grade: <b>{res.grade}</b> · Position: <b>{mine?mine.position:"—"}</b></div>
-      <div>Result: <b style={{color:res.passed?"#15803d":"#be123c"}}>{res.passed?<><Icon name="checkCircle" size={16}/> PASSED</>:<><Icon name="xCircle" size={16}/> FAILED</>}</b></div></div>
-    </div>
-    <div className="tablewrap"><table><thead><tr><th>Subject</th><th>Theory</th><th>MCQ</th><th>Practical</th><th>Total</th><th>Grade</th><th>Point</th></tr></thead>
-    <tbody>{res.rows.map((m:any)=>(<tr key={m.id}><td><b>{m.subject}</b></td><td>{m.theory}</td><td>{m.mcq}</td><td>{m.practical}</td><td><b>{m.total}</b></td><td>{gradeOf(m.total)[0]}</td><td>{gradeOf(m.total)[1].toFixed(2)}</td></tr>))}
-    <tr><td colSpan={4}><b>Grand Total</b></td><td><b>{res.total}</b></td><td colSpan={2}><b>GPA {res.gpa.toFixed(2)}</b></td></tr></tbody></table></div>
-    <div className="flex between" style={{marginTop:56}}><div>___________________<br/>Class Teacher</div>
-      <div style={{textAlign:"center"}}>{S.seal&&<img src={S.seal} style={{height:64}}/>}<div>(School Seal)</div></div>
-      <div style={{textAlign:"right"}}>{S.signature&&<img src={S.signature} style={{height:44}}/>}<div>___________________<br/>Principal</div></div></div>
-  </div>);
+  const merit=meritList(db,exam.id,classmates);
   return(<div>
     <div className="glass card" style={{marginBottom:16}}><div className="toolbar" style={{margin:0}}>
       <select style={{width:280}} value={student.id} onChange={e=>setSid(e.target.value)}>{students.map((s:any)=><option key={s.id} value={s.id}>{s.name} · {s.className}-{s.section} · Roll {s.roll}</option>)}</select>
       <select style={{width:300}} value={exam.id} onChange={e=>setExamId(e.target.value)}>{exams.map((e:any)=><option key={e.id} value={e.id}>{e.name}</option>)}</select>
       <button className="btn" onClick={()=>doPrint(sheet)}><Icon name="printer" size={15}/> {t("print")} / PDF</button>
-      <button className="btn gold" onClick={()=>doPrint(<div>{students.map((s:any)=>{const r=computeResult(db,exam.id,s.id);return(<div key={s.id} style={{pageBreakAfter:"always",marginBottom:24}}><h2 style={{textAlign:"center"}}>{S.schoolName} — {exam.name}</h2><p><b>{s.name}</b> · {s.id} · {s.className}-{s.section} · Roll {s.roll} · GPA {r.gpa.toFixed(2)} · {r.passed?"PASSED":"FAILED"}</p><table><thead><tr><th>Subject</th><th>Total</th><th>Grade</th></tr></thead><tbody>{r.rows.map((m:any)=><tr key={m.id}><td>{m.subject}</td><td>{m.total}</td><td>{gradeOf(m.total)[0]}</td></tr>)}</tbody></table></div>);})}</div>)}><Icon name="subjects" size={15}/> Bulk Marksheets (PDF)</button>
+      <button className="btn gold" onClick={()=>doPrint(<div className="printbulk">{students.map((s:any)=>(<div className="printpage" key={s.id}>{sheetFor(s)}</div>))}</div>)}><Icon name="subjects" size={15}/> {bn?"সব মার্কশিট (PDF)":"Bulk Marksheets (PDF)"}</button>
     </div></div>
     {sheet}
     <div className="glass card" style={{marginTop:16}}><h3><span className="hicon"><Icon name="trophy" size={17}/></span> {t("merit")} · {student.className}</h3>
-      {merit.map((r:any)=>(<div key={r.student.id} className="demoacc"><span>#{r.position} {r.student.name}</span><b>GPA {r.gpa.toFixed(2)} · Total {r.total}</b></div>))}</div>
+      {merit.map((r:any)=>(<div key={r.student.id} className="demoacc"><span>#{num(r.position)} {r.student.name}</span><b>GPA {num(r.gpa.toFixed(2))} · Total {num(r.total)}</b></div>))}</div>
   </div>);
 }
 
@@ -655,7 +706,7 @@ function IdCards({ctx}:any){
   </div>);
   return(<div><div className="glass card" style={{marginBottom:16}}><div className="toolbar" style={{margin:0}}>
     <h2 style={{margin:0}}><span className="hicon"><Icon name="idcards" size={17}/></span> {t("idcards")} ({people.length})</h2>
-    <button className="btn" onClick={()=>doPrint(<div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(card)}</div>)}><Icon name="printer" size={15}/> {lang==="bn"?"সব প্রিন্ট / PDF":"Print All / PDF"}</button></div></div>
+    <button className="btn" onClick={()=>doPrint(<div className="printcards">{people.map(card)}</div>)}><Icon name="printer" size={15}/> {lang==="bn"?"সব প্রিন্ট / PDF":"Print All / PDF"}</button></div></div>
     <div style={{display:"flex",flexWrap:"wrap",gap:18}}>{people.map(p=>(<div key={p.id}>{card(p)}<button className="btn ghost sm" style={{marginTop:8}} onClick={()=>doPrint(card(p))}><Icon name="printer" size={15}/> {t("print")}</button></div>))}</div>
     {people.length===0&&<div className="glass card"><span className="emptyowl"><Owl size={42}/></span>{t("noData")}</div>}</div>);
 }
@@ -678,7 +729,7 @@ function Reports({ctx}:any){
       <select style={{width:280}} value={coll} onChange={e=>setColl(e.target.value)}>{options.map(([v,lab])=><option key={v} value={v}>{lab}</option>)}</select>
       <div className="grow"><input placeholder="Search…" value={q} onChange={e=>setQ(e.target.value)}/></div>
       <button className="btn sm" onClick={()=>exportCsv(coll+"-report",rows)}><Icon name="download" size={14}/> {t("exportCsv")}</button>
-      <button className="btn gold sm" onClick={()=>ctx.doPrint(<div><h2 style={{textAlign:"center"}}>{db.settings.schoolName} — {coll} report</h2><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"")}</td>)}</tr>)}</tbody></table></div>)}><Icon name="printer" size={15}/> {t("print")} / PDF</button>
+      <button className="btn gold sm" onClick={()=>ctx.doPrint(<div className="printdoc"><h2 style={{textAlign:"center"}}>{db.settings.schoolName} — {coll} report</h2><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead><tbody>{rows.map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"")}</td>)}</tr>)}</tbody></table></div>)}><Icon name="printer" size={15}/> {t("print")} / PDF</button>
     </div>
     <div className="tablewrap"><table><thead><tr>{keys.map(k=><th key={k}>{k}</th>)}</tr></thead>
     <tbody>{rows.slice(0,60).map((r:any)=><tr key={r.id}>{keys.map(k=><td key={k}>{String(r[k]??"—")}</td>)}</tr>)}

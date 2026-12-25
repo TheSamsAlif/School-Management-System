@@ -660,3 +660,257 @@ td{padding:7px 9px}
   td,th{padding:7px 8px}
 }
 @media print{.btn,.bottomnav{display:none!important}}
+
+/* ===== Premium marksheet document + reliable printing ===== */
+.marksheet{max-width:920px;margin:0 auto;background:#fff!important;color:#123332!important;border:2px solid #0f766e;border-radius:14px;overflow:hidden;box-shadow:0 18px 45px rgba(4,60,52,.18);font-family:Georgia,"Noto Serif Bengali","Hind Siliguri",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.marksheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ms-band{display:flex;align-items:center;gap:18px;padding:20px 26px;color:#fff;background:linear-gradient(115deg,#064e4a 0%,#0f766e 45%,#16a34a 100%)}
+.ms-logo{width:78px;height:78px;flex:0 0 78px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;border:3px solid rgba(255,255,255,.75)}
+.ms-logo img{width:100%;height:100%;object-fit:cover}
+.ms-logofallback{color:#0f766e;display:flex}
+.ms-school{flex:1;text-align:center;min-width:0}
+.ms-schoolname{font-size:30px;font-weight:900;line-height:1.15;color:#fff;letter-spacing:.01em}
+.ms-address{margin-top:4px;font-size:14.5px;color:#d1fae5}
+.ms-contact{margin-top:2px;font-size:13px;color:#a7f3d0}
+.ms-bandbadge{flex:0 0 auto;text-align:center;font-size:12px;font-weight:900;letter-spacing:.14em;line-height:1.5;color:#ecfdf5;border:1.5px solid rgba(255,255,255,.65);border-radius:10px;padding:9px 12px}
+.ms-title{text-align:center;margin:18px 26px 0}
+.ms-title span{display:inline-block;font-size:21px;font-weight:900;letter-spacing:.06em;color:#064e4a;border-bottom:3px double #0f766e;padding:0 26px 7px}
+.ms-examline{text-align:center;margin-top:9px;font-size:15.5px;font-weight:700;color:#0f766e}
+.ms-student{display:flex;gap:20px;align-items:stretch;margin:18px 26px 0;padding:16px;border:1px solid #99f6e4;border-radius:12px;background:#f0fdfa}
+.ms-photo{width:104px;flex:0 0 104px;border:1.5px solid #5eead4;border-radius:10px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#0f766e;overflow:hidden}
+.ms-photo img{width:100%;height:118px;object-fit:cover}
+.ms-photo>span{font-size:44px;font-weight:900;line-height:1}
+.ms-photo small{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#64748b}
+.ms-info{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;align-content:center;min-width:0}
+.ms-infoitem{display:flex;flex-direction:column;border-bottom:1px dotted #99f6e4;padding-bottom:4px;min-width:0}
+.ms-infoitem span{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.ms-infoitem b{font-size:15px;color:#0b2e2a;overflow-wrap:anywhere}
+.ms-result{flex:0 0 158px;text-align:center;border-radius:12px;padding:12px 10px;background:#fff;border:1.5px solid #5eead4;color:#0b2e2a}
+.ms-result small{font-size:11px;font-weight:900;letter-spacing:.16em;color:#64748b}
+.ms-gpa{font-size:38px;font-weight:900;line-height:1.05;color:#0f766e}
+.ms-result.fail .ms-gpa{color:#be123c}
+.ms-status{display:inline-block;margin-top:7px;padding:3px 14px;border-radius:999px;font-size:12.5px;font-weight:900;letter-spacing:.08em;color:#fff;background:#15803d}
+.ms-result.fail .ms-status{background:#be123c}
+.ms-table{width:calc(100% - 52px);margin:18px 26px 0;border-collapse:collapse;font-size:14.5px;color:#123332}
+.ms-table th{background:#0f766e!important;color:#fff!important;text-align:center;padding:10px 8px;font-size:12.5px;letter-spacing:.04em;border:1px solid #0b5a54;text-transform:none}
+.ms-table td{text-align:center;padding:9px 8px;border:1px solid #c7e8e2;color:#123332!important;background:#fff}
+.ms-table tbody tr:nth-child(even) td{background:#f0fdfa}
+.ms-table .ms-left{text-align:left}
+.ms-table tfoot td{background:#ccfbf1!important;font-weight:900;color:#064e4a!important;border-top:2.5px solid #0f766e}
+.ms-grade{display:inline-block;min-width:38px;padding:2px 9px;border-radius:999px;background:#ecfdf5;border:1px solid #5eead4;font-weight:900;color:#0f766e}
+.ms-empty{text-align:center!important;color:#64748b!important;padding:20px!important}
+.ms-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 26px 0}
+.ms-summary>div{border:1px solid #99f6e4;border-radius:11px;background:#f0fdfa;text-align:center;padding:10px 6px}
+.ms-summary small{display:block;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#64748b}
+.ms-summary b{font-size:18px;color:#064e4a}
+.ms-pass{color:#15803d!important}.ms-fail{color:#be123c!important}
+.ms-remarks{margin:16px 26px 0;padding:12px 16px;border-left:4px solid #f59e0b;border-radius:0 10px 10px 0;background:#fffbeb;color:#451a03;font-size:14.5px;line-height:1.55}
+.ms-signs{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:30px 26px 0}
+.ms-sign{flex:0 0 210px;text-align:center;color:#0b2e2a}
+.ms-sign small{display:block;color:#64748b;margin-top:2px}
+.ms-signspace{height:52px}
+.ms-sigimg{height:52px;max-width:190px;object-fit:contain}
+.ms-signline{border-top:1.5px solid #0f766e;margin-bottom:7px}
+.ms-seal{width:112px;height:112px;flex:0 0 112px;border-radius:50%;border:2.5px double #0f766e;color:#0f766e;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:900;letter-spacing:.1em;padding:12px;transform:rotate(-8deg);opacity:.9;overflow:hidden}
+.ms-seal img{width:100%;height:100%;object-fit:contain}
+.ms-footer{margin:24px 0 0;padding:11px 26px;text-align:center;font-size:12px;color:#ecfdf5;background:#064e4a}
+.dark .marksheet h1,.dark .marksheet h2,.dark .marksheet h3,.dark .marksheet p,.dark .marksheet td,.dark .marksheet li,.dark .marksheet label{color:#123332!important}
+.dark .marksheet .ms-schoolname{color:#fff!important}
+.dark .marksheet .ms-table th{color:#fff!important}
+.dark .marksheet .ms-title span{color:#064e4a!important}
+.printdoc{max-width:820px;margin:0 auto;background:#fff;color:#123332;padding:28px;border:1.5px solid #99f6e4;border-radius:12px;font-family:Georgia,"Noto Serif Bengali",serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.printdoc h1{color:#064e4a!important;text-align:center}.printdoc h2{color:#0f766e!important;text-align:center}
+.printdoc table{width:100%;border-collapse:collapse}
+.printdoc th,.printdoc td{border:1px solid #c7e8e2;padding:9px 12px;color:#123332!important;text-align:left}
+.printdoc th{background:#f0fdfa!important;width:38%}
+.printcards{display:flex;flex-wrap:wrap;gap:18px}
+@media(max-width:760px){
+  .ms-band{flex-wrap:wrap;justify-content:center;padding:16px}
+  .ms-schoolname{font-size:23px}
+  .ms-student{flex-direction:column;margin:14px 14px 0}
+  .ms-photo{width:96px;flex-basis:auto;align-self:center;padding:10px}
+  .ms-info{grid-template-columns:1fr}
+  .ms-result{flex-basis:auto}
+  .ms-table{width:calc(100% - 28px);margin:14px 14px 0;font-size:12.5px}
+  .ms-table th,.ms-table td{padding:7px 4px}
+  .ms-summary{grid-template-columns:1fr 1fr;margin:14px 14px 0}
+  .ms-remarks{margin:14px 14px 0}
+  .ms-signs{flex-direction:column;align-items:center;margin:22px 14px 0}
+  .ms-title{margin:14px 14px 0}
+}
+
+/* Print: show ONLY the print node, one clean A4 page per document */
+@media print{
+  @page{size:A4;margin:10mm}
+  html,body{height:auto!important;min-height:0!important;overflow:visible!important;background:#fff!important}
+  body::before,.dark::before{display:none!important;content:none!important}
+  .dark{background:#fff!important;color:#111!important}
+  .shell,.landing,.toast,.modalwrap,.bottomnav,.sidebar,.topbar,.scrim,.btn{display:none!important}
+  *{animation:none!important;transition:none!important;box-shadow:none!important}
+  .printsheet{display:block!important;position:static!important;width:100%!important;margin:0!important;padding:0!important;background:#fff!important;color:#111!important;font-family:Georgia,"Noto Serif Bengali",serif;visibility:visible!important;opacity:1!important}
+  .printsheet *{visibility:visible!important;opacity:1!important}
+  .printsheet .marksheet{width:100%!important;max-width:none!important;margin:0!important;page-break-inside:avoid;break-inside:avoid}
+  .printsheet .printdoc{width:100%!important;max-width:none!important;margin:0!important;page-break-inside:avoid;break-inside:avoid}
+  .printpage{page-break-after:always;break-after:page}
+  .printpage:last-child{page-break-after:auto;break-after:auto}
+  .printcards{display:flex!important;flex-wrap:wrap;gap:14px}
+  .printsheet .idcard{page-break-inside:avoid;break-inside:avoid}
+  .tablewrap{overflow:visible!important}
+  .tablewrap table{min-width:0!important}
+}
+@media print{
+  .marksheet{font-size:13px}
+  .ms-band{padding:13px 20px;gap:14px}
+  .ms-logo{width:58px;height:58px;flex-basis:58px}
+  .ms-schoolname{font-size:24px}
+  .ms-address{font-size:12.5px}.ms-contact{font-size:11.5px}
+  .ms-bandbadge{padding:6px 9px;font-size:10.5px}
+  .ms-title{margin:11px 20px 0}.ms-title span{font-size:18px;padding-bottom:5px}
+  .ms-examline{margin-top:6px;font-size:13.5px}
+  .ms-student{margin:12px 20px 0;padding:11px 14px;gap:14px}
+  .ms-photo{width:84px;flex-basis:84px}.ms-photo img{height:92px}.ms-photo>span{font-size:34px}
+  .ms-info{gap:5px 18px}.ms-infoitem b{font-size:13.5px}
+  .ms-result{flex-basis:138px;padding:9px 8px}.ms-gpa{font-size:31px}
+  .ms-table{width:calc(100% - 40px);margin:12px 20px 0;font-size:13px}
+  .ms-table th{padding:7px 6px}.ms-table td{padding:6px}
+  .ms-summary{margin:11px 20px 0;gap:9px}.ms-summary>div{padding:7px 5px}.ms-summary b{font-size:16px}
+  .ms-remarks{margin:11px 20px 0;padding:9px 13px;font-size:13px}
+  .ms-signs{margin:18px 20px 0}
+  .ms-signspace{height:36px}.ms-sigimg{height:36px}
+  .ms-seal{width:86px;height:86px;flex-basis:86px}
+  .ms-footer{margin-top:16px;padding:8px 20px}
+}
+@media print{
+  .ms-signs{margin-top:12px}
+  .ms-seal{width:74px;height:74px;flex-basis:74px}
+  .ms-signspace{height:28px}.ms-sigimg{height:28px}
+  .ms-footer{margin-top:11px;padding:7px 20px;font-size:11px}
+  .ms-remarks{margin-top:9px}
+  .ms-summary{margin-top:9px}
+}
+.marksheet .ms-footer{color:#ecfdf5!important}
+.marksheet .ms-band,.marksheet .ms-address,.marksheet .ms-contact,.marksheet .ms-bandbadge{color:#ecfdf5!important}
+.marksheet .ms-status{color:#fff!important}
+
+/* ===== STANDARD-SIZE PREMIUM PASS (main code, screen only; print untouched) ===== */
+@media screen{
+  /* Landing + login card: standard 392px */
+  .landing{padding:20px 32px}
+  .landinggrid{gap:28px;min-height:calc(100dvh - 40px)}
+  .landingh1{font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:4px 0 16px}
+  .owlwrap{width:132px}.owlwrap .owlsvg{width:132px;height:132px}
+  .featpills{gap:8px}.featpill{padding:4px 12px 4px 5px;font-size:13px;gap:7px}
+  .featic{width:26px;height:26px}
+  .landingbrand{margin-top:16px}.landingbrand .logo{width:34px;height:34px;flex-basis:34px;border-radius:10px}
+  .logincard{max-width:392px!important;width:100%;padding:20px 22px!important;border-radius:18px;justify-self:center}
+  .loginhead{gap:10px;margin-bottom:14px}.loginhead h2{font-size:19px}
+  .loginic{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .logincard label{font-size:12px;margin-bottom:4px}
+  .logincard input,.logincard select{height:40px!important;border-radius:10px;font-size:14px;padding:0 12px}
+  .loginbtn{height:40px!important;font-size:14px;margin-top:6px}
+  .remember{font-size:12.5px!important;margin:8px 0 2px!important}
+  .demologin{margin-top:12px;padding-top:11px}
+  .demologin>label{font-size:12.5px;margin-bottom:7px}
+  .demologinrow{gap:7px}.demologinrow .btn{height:38px;padding:0 13px}
+  .createlink{font-size:13px;margin-top:11px}
+  .forgotnote{margin-top:9px;font-size:12px}
+  .pwfield button{width:30px;height:30px;right:4px}
+
+  /* Buttons / toggles / topbar: standard compact */
+  .btn{min-height:36px;padding:7px 14px;font-size:13px;border-radius:999px;gap:6px;box-shadow:0 4px 12px rgba(13,148,136,.24)}
+  .btn.sm{min-height:30px;padding:5px 10px;font-size:12px}
+  .btn.icononly{min-height:30px;padding:5px 7px}
+  .quickpill{padding:7px 13px;font-size:13px;gap:6px}
+  .pill{padding:2px 8px;font-size:11px}
+  .iconbtn{width:37px;height:37px;flex-basis:37px;border-radius:11px}
+  .langbtn{height:37px;padding:0 12px;font-size:12.5px}
+  .searchbox input{height:37px;font-size:13.5px;padding:0 14px 0 38px}
+  .landingtools .iconbtn{width:35px;height:35px;flex-basis:35px}
+  .landingtools .langbtn{height:35px}
+  .switch{width:36px;height:20px;padding:2px}.switch::after{width:16px;height:16px}
+  input,select,textarea{padding:7px 11px;border-radius:10px;font-size:13.5px}
+  label{font-size:12px;margin-bottom:3px}
+  .toolbar{gap:7px;margin-bottom:10px}
+  .toolbar input,.toolbar select{height:36px;padding:0 12px;font-size:13px}
+  .toolbar .btn{min-height:36px}
+
+  /* Checkmarks: 16px premium custom */
+  input[type=checkbox]{width:16px;height:16px;min-width:16px;min-height:16px;flex-basis:16px;border-radius:5px}
+  label:has(>input[type=checkbox]),.checklabel{min-height:28px;font-size:12.5px;gap:7px;padding:4px 7px 4px 2px;align-items:center}
+
+  /* Sidebar slim + compact nav */
+  .sidebar{width:66px;flex-basis:66px;padding:11px 8px 10px}
+  .sidebar.open{width:228px;flex-basis:228px;padding:11px 10px 10px}
+  .sidebar .brand{min-height:48px;padding-bottom:10px}
+  .sidebar .logo{width:40px;height:40px;flex-basis:40px;border-radius:12px}
+  .navscroll{gap:3px}
+  .navitem{width:44px;height:39px;min-height:39px;border-radius:11px}
+  .sidebar.open .navitem{height:39px;padding:0 11px;gap:10px;font-size:13px}
+  .navitem .ic{width:19px;height:19px;flex-basis:19px}
+  .sideavatar{width:38px;height:38px;flex-basis:38px;font-size:13px}
+  .logoutbtn{width:38px;height:36px;flex-basis:38px;border-radius:11px}
+  .main{margin-left:66px;width:calc(100% - 66px);padding:12px 18px 40px}
+  .shell:has(.sidebar.open) .main{margin-left:228px;width:calc(100% - 228px)}
+  .topbar{gap:9px;padding-bottom:10px}
+  .pagetitle{margin-bottom:10px}.pagetitle h1{font-size:19px}
+  .scopebanner{padding:8px 12px;margin-bottom:10px;font-size:13px;border-radius:12px}
+
+  /* Banners / hero / cards / boxes standard */
+  .dashhero{border-radius:18px;padding:20px 24px;margin-bottom:12px}
+  .dashhero h1{font-size:clamp(24px,2.8vw,32px);margin-bottom:6px}
+  .dashhero p{font-size:14px;margin-bottom:13px}
+  .quickpills{gap:7px}
+  .dashowl{right:20px}.dashowl .owlsvg{width:112px;height:112px}
+  .hero{border-radius:18px;padding:16px}
+  .glass{border-radius:15px}
+  .card{padding:14px}
+  .grid{gap:11px}
+  h1{font-size:21px}h2{font-size:16px;margin-bottom:8px}h3{font-size:14px;margin-bottom:7px}
+  .primarykpis{margin-bottom:11px}
+  .kpi{padding:14px;border-radius:15px}
+  .kpi .lab{font-size:12.5px}
+  .kpiic{width:40px;height:40px;flex-basis:40px;border-radius:11px}
+  .primarykpi .num{font-size:26px;margin:4px 0 2px}
+  .kpi .num{font-size:21px}
+  .kpisub{font-size:12px}
+  .modulehead{gap:10px;margin-bottom:11px}
+  .modulehead h2{font-size:17px}
+  .moduleic{width:38px;height:38px;flex-basis:38px;border-radius:11px}
+  .modal{width:min(620px,100%);padding:16px;border-radius:16px}
+  .formgrid{gap:10px}
+  .toast{padding:9px 14px;font-size:13px;border-radius:12px}
+  .avatar{width:34px;height:34px;flex-basis:34px;font-size:12px}
+  .idcard{padding:12px;border-radius:14px}
+  .demoacc{padding:6px 10px;border-radius:10px;font-size:12.5px}
+  table{font-size:13px}
+  th{padding:6px 8px;font-size:11.5px}
+  td{padding:6px 8px}
+  .bottomnav{padding:5px;border-radius:16px}
+  .bottomnav button{min-height:42px;border-radius:12px;font-size:10px}
+
+  @media(max-width:1100px){.dashowl .owlsvg{width:96px;height:96px}}
+  @media(max-width:900px){
+    .sidebar,.sidebar.open{width:min(256px,84vw);padding:12px 10px 11px}
+    .sidebar .navitem{width:100%;height:41px;min-height:41px}
+    .main,.shell:has(.sidebar.open) .main{margin-left:0;width:100%;padding:11px 11px 80px}
+    .landing{padding:56px 14px 20px}
+    .logincard{max-width:392px!important;padding:18px 16px!important}
+    .logincard input,.logincard select{height:42px!important;font-size:16px}
+    .btn{min-height:38px}.btn.sm{min-height:34px}
+    input,select,textarea{font-size:16px;min-height:40px}
+    .dashhero{padding:18px 16px 104px}
+    .dashowl{right:12px}.dashowl .owlsvg{width:96px;height:96px}
+    .card{padding:13px}
+  }
+  @media(max-width:640px){
+    .landingh1{font-size:30px}
+    .owlwrap{width:108px}.owlwrap .owlsvg{width:108px;height:108px}
+    .featpill{font-size:12.5px}
+    .loginhead h2{font-size:18px}
+    .dashhero h1{font-size:24px}.dashhero p{font-size:13.5px}
+    .kpi{padding:12px;border-radius:14px}
+    .kpiic{width:36px;height:36px;flex-basis:36px}
+    .primarykpi .num{font-size:22px}
+    .modal{padding:13px;border-radius:14px}
+  }
+}
