@@ -914,3 +914,38 @@ td{padding:7px 9px}
     .modal{padding:13px;border-radius:14px}
   }
 }
+
+/* ===== small premium CIRCLE checkboxes (remember-me + all) ===== */
+@media screen{
+  input[type=checkbox]{
+    width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;flex:0 0 18px!important;
+    border-radius:50%!important;border:1.5px solid rgba(20,184,166,.55)!important;
+    background:transparent!important;box-shadow:none!important;
+    display:inline-grid;place-content:center;cursor:pointer;
+    transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .15s ease;
+  }
+  input[type=checkbox]::before{
+    content:"";width:9px;height:9px;background:#fff;
+    clip-path:polygon(14% 44%,0 65%,50% 100%,100% 16%,80% 0%,43% 62%);
+    transform:scale(0);transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+  }
+  input[type=checkbox]:hover{border-color:#14b8a6!important;box-shadow:0 0 0 3px rgba(20,184,166,.15)!important}
+  input[type=checkbox]:active{transform:scale(.9)}
+  input[type=checkbox]:checked{
+    background:linear-gradient(135deg,#14b8a6,#22c55e)!important;border-color:transparent!important;
+    box-shadow:0 3px 8px rgba(20,184,166,.35)!important;
+  }
+  input[type=checkbox]:checked::before{transform:scale(1)}
+  input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(20,184,166,.35)!important}
+  .dark input[type=checkbox]{border-color:rgba(94,234,212,.6)!important;background:rgba(8,52,47,.5)!important}
+  .dark input[type=checkbox]:checked{background:linear-gradient(135deg,#14b8a6,#22c55e)!important}
+  label:has(>input[type=checkbox]),.checklabel{
+    display:inline-flex;align-items:center;gap:8px;min-height:32px;
+    padding:5px 8px 5px 2px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .remember{font-size:13px!important;margin:8px 0 2px!important}
+  @media(max-width:900px){
+    label:has(>input[type=checkbox]),.checklabel{min-height:40px}
+    input[type=checkbox]{width:18px!important;height:18px!important;min-height:18px!important}
+  }
+}
